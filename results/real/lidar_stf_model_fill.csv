@@ -1,0 +1,9 @@
+set,cls,r_lo,r_hi,n_objects,data_median_pts_clear,model_solid_rho0.3,fill_ratio
+lidar_hdl64_last,car,10,20,109,271.0,860.9,0.315
+lidar_hdl64_last,car,20,30,146,89.5,283.1,0.316
+lidar_hdl64_last,ped,10,20,138,59.5,286.8,0.207
+lidar_hdl64_last,ped,20,30,217,21.0,97.8,0.215
+lidar_vlp32_last,car,10,20,116,378.5,446.9,0.847
+lidar_vlp32_last,car,20,30,142,164.5,203.3,0.809
+lidar_vlp32_last,ped,10,20,137,59.0,148.0,0.399
+lidar_vlp32_last,ped,20,30,217,17.0,60.9,0.279

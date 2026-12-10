@@ -1,0 +1,9 @@
+src,light_or_mode,cond,rain_return_per_inview_shot_1.6_10m,r50_m,r90_m,scene_survival
+data,day,rain15,0.4269,5.45,8.35,0.333
+data,day,rain55,0.3419,5.05,7.35,0.231
+data,night,rain15,0.4647,5.55,8.35,0.32
+data,night,rain55,0.3606,5.05,7.35,0.207
+model,rfo3 (either mode),rain15,0.235646,2.69,3.67,
+model,rfo12 (either mode),rain15,0.0,7.43,12.63,
+model,rfo3 (either mode),rain55,0.734669,2.67,3.62,
+model,rfo12 (either mode),rain55,0.0,7.01,12.41,

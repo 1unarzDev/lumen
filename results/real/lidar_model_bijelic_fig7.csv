@@ -1,0 +1,21 @@
+model,V_m,measured_dmax_m,model_r50_m,model_r05_m
+HDL64 Last rc0.1@50m,15.3,8.6,12.4,13.3
+HDL64 Last rc0.1@50m,24.9,16.8,17.45,18.8
+HDL64 Last rc0.1@50m,33.7,21.6,21.35,23.2
+HDL64 Last rc0.1@50m,43.8,24.1,25.35,27.65
+HDL64 Strongest rfo3,15.3,8.6,5.85,6.55
+HDL64 Strongest rfo3,24.9,16.8,8.3,9.35
+HDL64 Strongest rfo3,33.7,21.6,10.35,11.7
+HDL64 Strongest rfo3,43.8,24.1,12.45,14.15
+HDL64 Strongest rfo10,15.3,8.6,9.2,10.3
+HDL64 Strongest rfo10,24.9,16.8,13.9,15.2
+HDL64 Strongest rfo10,33.7,21.6,17.7,19.4
+HDL64 Strongest rfo10,43.8,24.1,21.75,23.9
+VLP16 Last rc0.1,15.3,8.6,14.95,15.85
+VLP16 Last rc0.1,24.9,16.8,21.4,22.85
+VLP16 Last rc0.1,33.7,21.6,26.6,28.55
+VLP16 Last rc0.1,43.8,24.1,31.95,34.4
+VLP16 Last rc0.8,15.3,8.6,11.2,12.05
+VLP16 Last rc0.8,24.9,16.8,15.55,16.9
+VLP16 Last rc0.8,33.7,21.6,18.9,20.65
+VLP16 Last rc0.8,43.8,24.1,22.25,24.45

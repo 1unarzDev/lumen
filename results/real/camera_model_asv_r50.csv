@@ -1,0 +1,13 @@
+detector,cond,target,N50_fit,r_half_max_fit_m,r_lo_m,r_hi_m,r_lumen_default_N50_1_m
+coco11x,day,0.45 m ball buoy,29.81,13,11,15,391
+coco11x,day,1.8 m small boat (min dim),29.81,53,45,60,1565
+coco11x,night,0.45 m ball buoy,39.45,10,3,12,391
+coco11x,night,1.8 m small boat (min dim),39.45,40,14,46,1565
+coco11x,twilight,0.45 m ball buoy,87.08,4,0,10,391
+coco11x,twilight,1.8 m small boat (min dim),87.08,18,0,39,1565
+pol11s,day,0.45 m ball buoy,9.13,43,37,48,391
+pol11s,day,1.8 m small boat (min dim),9.13,172,149,190,1565
+pol11s,night,0.45 m ball buoy,16.11,24,15,82,391
+pol11s,night,1.8 m small boat (min dim),16.11,97,58,330,1565
+pol11s,twilight,0.45 m ball buoy,8.77,45,25,66,391
+pol11s,twilight,1.8 m small boat (min dim),8.77,179,98,263,1565

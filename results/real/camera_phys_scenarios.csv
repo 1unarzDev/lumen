@@ -1,0 +1,52 @@
+domain,cond,model,target,r_pd50_m,pd_max,r_pid50_m,pid_max
+asv,clear night 1 mlx,before,0.45 m ball,65.3,1.00,52.6,1.00
+asv,clear night 1 mlx,before,person in water,62.2,1.00,50.2,1.00
+asv,clear night 1 mlx,before,can,80.7,1.00,61.6,1.00
+asv,clear night 1 mlx,after,0.45 m ball,20.8,0.79,6.0,0.79
+asv,clear night 1 mlx,after,person in water,13.9,0.79,4.0,0.77
+asv,clear night 1 mlx,after,can,23.1,0.79,6.7,0.79
+asv,clear night 1 mlx,after; id_ratio 6.4 (Johnson identification),0.45 m ball,20.8,0.79,3.7,0.77
+asv,clear night 1 mlx,after; id_ratio 6.4 (Johnson identification),person in water,13.9,0.79,2.4,0.66
+asv,clear night 1 mlx,after; id_ratio 6.4 (Johnson identification),can,23.1,0.79,4.2,0.79
+asv,clear night 1 mlx,after; day (well-lit) detector regime N50 9.1 p_max 0.95,0.45 m ball,41.7,0.95,12.6,0.95
+asv,clear night 1 mlx,after; day (well-lit) detector regime N50 9.1 p_max 0.95,person in water,27.8,0.95,8.4,0.95
+asv,clear night 1 mlx,after; day (well-lit) detector regime N50 9.1 p_max 0.95,can,46.4,0.95,14.1,0.95
+asv,clear night 1 mlx,after; off-domain COCO detector,0.45 m ball,0.0,0.01,0.0,0.01
+asv,clear night 1 mlx,after; off-domain COCO detector,person in water,0.0,0.01,0.0,0.01
+asv,clear night 1 mlx,after; off-domain COCO detector,can,0.0,0.01,0.0,0.01
+asv,clear night 1 mlx,thermal before,0.45 m ball,350.6,nan,190.0,nan
+asv,clear night 1 mlx,thermal before,person in water,286.4,nan,155.2,nan
+asv,clear night 1 mlx,thermal before,can,471.5,nan,253.5,nan
+asv,clear night 1 mlx,thermal after,0.45 m ball,0.0,0.04,0.0,0.02
+asv,clear night 1 mlx,thermal after,person in water,30.9,1.00,16.7,0.97
+asv,clear night 1 mlx,thermal after,can,0.0,0.01,0.0,0.00
+rov,clear c=0.15,before,0.45 m ball,11.4,1.00,10.4,1.00
+rov,clear c=0.15,before,person in water,11.3,1.00,10.3,1.00
+rov,clear c=0.15,before,can,11.5,1.00,10.5,1.00
+rov,clear c=0.15,after,0.45 m ball,8.7,0.79,4.3,0.77
+rov,clear c=0.15,after,person in water,8.5,0.79,2.2,0.65
+rov,clear c=0.15,after,can,8.9,0.79,5.0,0.78
+rov,clear c=0.15,after; id_ratio 6.4 (Johnson identification),0.45 m ball,8.7,0.79,2.0,0.63
+rov,clear c=0.15,after; id_ratio 6.4 (Johnson identification),person in water,8.5,0.79,0.0,0.42
+rov,clear c=0.15,after; id_ratio 6.4 (Johnson identification),can,8.9,0.79,2.7,0.72
+rov,clear c=0.15,after; day (well-lit) detector regime N50 9.1 p_max 0.95,0.45 m ball,8.9,0.95,6.9,0.95
+rov,clear c=0.15,after; day (well-lit) detector regime N50 9.1 p_max 0.95,person in water,8.9,0.95,5.8,0.94
+rov,clear c=0.15,after; day (well-lit) detector regime N50 9.1 p_max 0.95,can,9.1,0.95,7.2,0.95
+rov,clear c=0.15,after; off-domain COCO detector,0.45 m ball,0.0,0.01,0.0,0.01
+rov,clear c=0.15,after; off-domain COCO detector,person in water,0.0,0.01,0.0,0.00
+rov,clear c=0.15,after; off-domain COCO detector,can,0.0,0.01,0.0,0.01
+rov,coastal c=0.4,before,0.45 m ball,5.3,1.00,4.4,1.00
+rov,coastal c=0.4,before,person in water,5.2,1.00,4.4,1.00
+rov,coastal c=0.4,before,can,5.5,1.00,4.6,1.00
+rov,coastal c=0.4,after,0.45 m ball,3.6,0.79,2.4,0.77
+rov,coastal c=0.4,after,person in water,3.5,0.79,1.8,0.65
+rov,coastal c=0.4,after,can,3.9,0.79,2.8,0.78
+rov,coastal c=0.4,after; id_ratio 6.4 (Johnson identification),0.45 m ball,3.6,0.79,1.8,0.63
+rov,coastal c=0.4,after; id_ratio 6.4 (Johnson identification),person in water,3.5,0.79,0.0,0.42
+rov,coastal c=0.4,after; id_ratio 6.4 (Johnson identification),can,3.9,0.79,2.3,0.72
+rov,coastal c=0.4,after; day (well-lit) detector regime N50 9.1 p_max 0.95,0.45 m ball,3.7,0.95,2.9,0.95
+rov,coastal c=0.4,after; day (well-lit) detector regime N50 9.1 p_max 0.95,person in water,3.6,0.95,2.7,0.94
+rov,coastal c=0.4,after; day (well-lit) detector regime N50 9.1 p_max 0.95,can,4.0,0.95,3.2,0.95
+rov,coastal c=0.4,after; off-domain COCO detector,0.45 m ball,0.0,0.01,0.0,0.01
+rov,coastal c=0.4,after; off-domain COCO detector,person in water,0.0,0.01,0.0,0.00
+rov,coastal c=0.4,after; off-domain COCO detector,can,0.0,0.01,0.0,0.01

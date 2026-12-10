@@ -1,0 +1,9 @@
+detector,cond,cls,form,n,recall_mean,params,ci95_lo,ci95_hi
+pol11s_tir,day,ship,ttpf,3709,0.067,A=0.1208;N50_px=20.22,0.06873;12.52,0.2243;55.62
+pol11s_tir,day,ship,zfit,3709,0.067,A=0.2094;N50_px=19.15;z_clutter=4.94e-15,0.1297;12.67;5.561e-20,0.2924;46.96;6.228e-11
+pol11s_tir,twilight,ship,ttpf,798,0.371,A=0.4508;N50_px=9.821,0.3501;4.784,1;17.59
+pol11s_tir,twilight,ship,zfit,798,0.371,A=0.7338;N50_px=9.475;z_clutter=1.518e-15,0.552;6.425;2.886e-21,1;12.73;5.411e-12
+pol11s_tir,night,ship,ttpf,888,0.414,A=0.6688;N50_px=16.53,0.5883;0.8676,0.8391;38.27
+pol11s_tir,night,ship,zfit,888,0.414,A=0.7782;N50_px=12.3;z_clutter=4.823e-15,0.7098;0.8767;1.992e-25,0.8923;27.14;5.443e-11
+pol11s_tir,night,buoy,ttpf,82,0.354,A=0.3537;N50_px=0.8177,0.1806;0.6829,0.6137;0.9215
+pol11s_tir,night,buoy,zfit,82,0.354,A=0.5993;N50_px=0.808;z_clutter=4.395e-25,0.4376;0.5184;1.124e-34,0.8383;2.464;1.014

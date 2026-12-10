@@ -1,0 +1,33 @@
+cond,model,sqrt_wh_bin,n,recall,ci_lo,ci_hi,p_model,in_ci
+twilight+night,before (N50 1.5 px; NETD only; measured |dT|),0-8,35,0.0,0.0,0.09890426758938868,0.844,0
+twilight+night,before (N50 1.5 px; NETD only; measured |dT|),8-12,296,0.18243243243243243,0.1425979551852614,0.23040432335113917,0.688,0
+twilight+night,before (N50 1.5 px; NETD only; measured |dT|),12-16,374,0.25668449197860965,0.21504482955353596,0.30327184071252267,0.567,0
+twilight+night,before (N50 1.5 px; NETD only; measured |dT|),16-24,346,0.4797687861271676,0.42763832047394834,0.5323435684723632,0.639,0
+twilight+night,before (N50 1.5 px; NETD only; measured |dT|),24-32,242,0.5165289256198347,0.4538016228745303,0.5787396557373887,0.487,1
+twilight+night,before (N50 1.5 px; NETD only; measured |dT|),32-64,290,0.5275862068965518,0.47014132899886496,0.5843097766308349,nan,0
+twilight+night,before (N50 1.5 px; NETD only; measured |dT|),64-1000,103,0.6796116504854369,0.5844362166569979,0.7618708397704612,nan,0
+twilight+night,before (N50 1.5 px; NETD only; measured |dT|),all,1686,0.39383155397390274,,,nan,loglik nan; bins in CI 1/7
+twilight+night,after default (N50 13.9 px; sigma_clutter 0.25 K; p_max 1; measured |dT|),0-8,35,0.0,0.0,0.09890426758938868,0.044,1
+twilight+night,after default (N50 13.9 px; sigma_clutter 0.25 K; p_max 1; measured |dT|),8-12,296,0.18243243243243243,0.1425979551852614,0.23040432335113917,0.039,0
+twilight+night,after default (N50 13.9 px; sigma_clutter 0.25 K; p_max 1; measured |dT|),12-16,374,0.25668449197860965,0.21504482955353596,0.30327184071252267,0.036,0
+twilight+night,after default (N50 13.9 px; sigma_clutter 0.25 K; p_max 1; measured |dT|),16-24,346,0.4797687861271676,0.42763832047394834,0.5323435684723632,0.042,0
+twilight+night,after default (N50 13.9 px; sigma_clutter 0.25 K; p_max 1; measured |dT|),24-32,242,0.5165289256198347,0.4538016228745303,0.5787396557373887,0.069,0
+twilight+night,after default (N50 13.9 px; sigma_clutter 0.25 K; p_max 1; measured |dT|),32-64,290,0.5275862068965518,0.47014132899886496,0.5843097766308349,0.165,0
+twilight+night,after default (N50 13.9 px; sigma_clutter 0.25 K; p_max 1; measured |dT|),64-1000,103,0.6796116504854369,0.5844362166569979,0.7618708397704612,0.395,0
+twilight+night,after default (N50 13.9 px; sigma_clutter 0.25 K; p_max 1; measured |dT|),all,1686,0.39383155397390274,,,0.087,loglik -3964.6; bins in CI 1/7
+twilight+night,after TTPF part only (|dT| 8 K; p_max 1),0-8,35,0.0,0.0,0.09890426758938868,0.116,0
+twilight+night,after TTPF part only (|dT| 8 K; p_max 1),8-12,296,0.18243243243243243,0.1425979551852614,0.23040432335113917,0.281,0
+twilight+night,after TTPF part only (|dT| 8 K; p_max 1),12-16,374,0.25668449197860965,0.21504482955353596,0.30327184071252267,0.489,0
+twilight+night,after TTPF part only (|dT| 8 K; p_max 1),16-24,346,0.4797687861271676,0.42763832047394834,0.5323435684723632,0.767,0
+twilight+night,after TTPF part only (|dT| 8 K; p_max 1),24-32,242,0.5165289256198347,0.4538016228745303,0.5787396557373887,0.939,0
+twilight+night,after TTPF part only (|dT| 8 K; p_max 1),32-64,290,0.5275862068965518,0.47014132899886496,0.5843097766308349,0.992,0
+twilight+night,after TTPF part only (|dT| 8 K; p_max 1),64-1000,103,0.6796116504854369,0.5844362166569979,0.7618708397704612,1.000,0
+twilight+night,after TTPF part only (|dT| 8 K; p_max 1),all,1686,0.39383155397390274,,,0.684,loglik -2252.2; bins in CI 0/7
+twilight+night,after TTPF part only (|dT| 8 K; p_max 0.57 = weak-detector A),0-8,35,0.0,0.0,0.09890426758938868,0.067,1
+twilight+night,after TTPF part only (|dT| 8 K; p_max 0.57 = weak-detector A),8-12,296,0.18243243243243243,0.1425979551852614,0.23040432335113917,0.162,1
+twilight+night,after TTPF part only (|dT| 8 K; p_max 0.57 = weak-detector A),12-16,374,0.25668449197860965,0.21504482955353596,0.30327184071252267,0.281,1
+twilight+night,after TTPF part only (|dT| 8 K; p_max 0.57 = weak-detector A),16-24,346,0.4797687861271676,0.42763832047394834,0.5323435684723632,0.441,1
+twilight+night,after TTPF part only (|dT| 8 K; p_max 0.57 = weak-detector A),24-32,242,0.5165289256198347,0.4538016228745303,0.5787396557373887,0.540,1
+twilight+night,after TTPF part only (|dT| 8 K; p_max 0.57 = weak-detector A),32-64,290,0.5275862068965518,0.47014132899886496,0.5843097766308349,0.571,1
+twilight+night,after TTPF part only (|dT| 8 K; p_max 0.57 = weak-detector A),64-1000,103,0.6796116504854369,0.5844362166569979,0.7618708397704612,0.575,0
+twilight+night,after TTPF part only (|dT| 8 K; p_max 0.57 = weak-detector A),all,1686,0.39383155397390274,,,0.393,loglik -1026.5; bins in CI 6/7

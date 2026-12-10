@@ -1,0 +1,56 @@
+detector,cond,cls,cycles_def,form,n,recall_mean,params,ci95_lo,ci95_hi,nll,aic,note
+coco11x,day,ship,w/2,A*TTPF,12476,0.255,A=0.8344;N50=52.25,0.7489;46.78,0.9219;62.87,5007.0,10018.1,
+coco11x,day,ship,w/2,A*TTPF*gate(k_struct),12476,0.255,A=0.8345;N50=52.24;k_struct=0.0001,k_struct>=0.0001,k_struct<=0.0001,5010.9,10027.8,delta_nll vs no gate -3.9; grid 0.0001-1
+coco11x,day,ship,w/2,A*TTPF*gate(z_clutter),12476,0.255,A=0.926;N50=38.47;z_clutter=0,z_clutter>=0,z_clutter<=0,6440.7,12887.5,delta_nll vs no gate -1433.7; grid 0-8
+coco11x,day,ship,w/2,A*TTPF*gate(c_min_dn),12476,0.255,A=0.8344;N50=52.25;c_min_dn=0.1,c_min_dn>=0.1,c_min_dn<=0.1778,5009.4,10024.8,delta_nll vs no gate -2.4; grid 0.1-31.6
+coco11x,day,ship,min_wh/2,A*TTPF,12476,0.255,A=0.8344;N50=29.81,0.7412;25.95,0.9244;34.49,5002.7,10009.4,
+coco11x,day,ship,sqrt_wh/2,A*TTPF,12476,0.255,A=0.8629;N50=42.88,0.7682;38.3,0.9417;49.09,4767.7,9539.3,
+coco11x,day,buoy,w/2,A*TTPF,1038,0.018,A=1;N50=50.01,1.478e-05;35,1;5504,47.9,99.9,not identifiable (CI > 2 decades)
+coco11x,day,buoy,w/2,A*TTPF*gate(k_struct),1038,0.018,A=1;N50=30.29;k_struct=0.1,k_struct>=0.06813,k_struct<=0.1,39.4,84.9,delta_nll vs no gate 8.5; grid 0.0001-1
+coco11x,day,buoy,w/2,A*TTPF*gate(z_clutter),1038,0.018,A=1;N50=40.82;z_clutter=0.75,z_clutter>=0,z_clutter<=1.75,44.1,94.2,delta_nll vs no gate 3.8; grid 0-8
+coco11x,day,buoy,w/2,A*TTPF*gate(c_min_dn),1038,0.018,A=1;N50=30.92;c_min_dn=23.71,c_min_dn>=17.78,c_min_dn<=23.71,37.6,81.2,delta_nll vs no gate 10.3; grid 0.1-31.6
+coco11x,day,buoy,min_wh/2,A*TTPF,1038,0.018,A=1;N50=50.01,1.478e-05;35,1;5504,47.9,99.9,not identifiable (CI > 2 decades)
+coco11x,day,buoy,sqrt_wh/2,A*TTPF,1038,0.018,A=1;N50=76.89,9.513e-06;35.45,1;1.419e+04,49.3,102.6,not identifiable (CI > 2 decades)
+coco11x,twilight,ship,w/2,A*TTPF,2390,0.009,A=1;N50=285.7,0.02312;158.6,1;1.342e+05,68.9,141.7,not identifiable (CI > 2 decades)
+coco11x,twilight,ship,w/2,A*TTPF*gate(k_struct),2390,0.009,A=1;N50=285.6;k_struct=0.0004642,k_struct>=0.0001,k_struct<=0.001,68.9,143.7,delta_nll vs no gate 0.0; grid 0.0001-1
+coco11x,twilight,ship,w/2,A*TTPF*gate(z_clutter),2390,0.009,A=1;N50=243.4;z_clutter=0,z_clutter>=0,z_clutter<=0.25,75.9,157.9,delta_nll vs no gate -7.1; grid 0-8
+coco11x,twilight,ship,w/2,A*TTPF*gate(c_min_dn),2390,0.009,A=1;N50=263.4;c_min_dn=1.778,c_min_dn>=0.7499,c_min_dn<=2.371,65.3,136.6,delta_nll vs no gate 3.6; grid 0.1-31.6
+coco11x,twilight,ship,min_wh/2,A*TTPF,2390,0.009,A=0.2244;N50=87.08,0.0231;40.61,1;3.579e+05,88.6,181.3,not identifiable (CI > 2 decades)
+coco11x,twilight,ship,sqrt_wh/2,A*TTPF,2390,0.009,A=0.8068;N50=217.7,0.03591;69.89,1;8.482e+05,83.6,171.2,not identifiable (CI > 2 decades)
+coco11x,night,ship,w/2,A*TTPF,2425,0.004,A=0.01172;N50=66.51,0.001637;34.4,1;948.2,60.0,124.0,
+coco11x,night,ship,w/2,A*TTPF*gate(k_struct),2425,0.004,A=0.01159;N50=64.09;k_struct=0.01,k_struct>=0.0001,k_struct<=0.01468,59.8,125.7,delta_nll vs no gate 0.2; grid 0.0001-1
+coco11x,night,ship,w/2,A*TTPF*gate(z_clutter),2425,0.004,A=0.01687;N50=55.51;z_clutter=0,z_clutter>=0,z_clutter<=0.5,66.9,139.7,delta_nll vs no gate -6.8; grid 0-8
+coco11x,night,ship,w/2,A*TTPF*gate(c_min_dn),2425,0.004,A=0.01237;N50=57.18;c_min_dn=0.7499,c_min_dn>=0.1,c_min_dn<=1.334,58.4,122.7,delta_nll vs no gate 1.6; grid 0.1-31.6
+coco11x,night,ship,min_wh/2,A*TTPF,2425,0.004,A=0.01311;N50=39.45,0.00359;33.88,0.03701;113.9,57.7,119.3,
+coco11x,night,ship,sqrt_wh/2,A*TTPF,2425,0.004,A=0.01573;N50=62.14,0.002753;37.75,0.05155;120.6,57.7,119.4,
+coco11x,night,buoy,-,-,161,0.000,too few detections,,,,,
+pol11s,day,ship,w/2,A*TTPF,4633,0.816,A=0.9118;N50=13.54,0.8782;11.51,0.9485;16.01,1785.6,3575.1,
+pol11s,day,ship,w/2,A*TTPF*gate(k_struct),4633,0.816,A=0.9118;N50=13.54;k_struct=0.0001,k_struct>=0.0001,k_struct<=0.0001,1791.1,3588.2,delta_nll vs no gate -5.5; grid 0.0001-1
+pol11s,day,ship,w/2,A*TTPF*gate(z_clutter),4633,0.816,A=0.9831;N50=10.59;z_clutter=0,z_clutter>=0,z_clutter<=0,4542.1,9090.1,delta_nll vs no gate -2756.5; grid 0-8
+pol11s,day,ship,w/2,A*TTPF*gate(c_min_dn),4633,0.816,A=0.9119;N50=13.5;c_min_dn=0.2371,c_min_dn>=0.1,c_min_dn<=0.3162,1787.1,3580.3,delta_nll vs no gate -1.6; grid 0.1-31.6
+pol11s,day,ship,min_wh/2,A*TTPF,4633,0.816,A=0.9453;N50=9.126,0.9259;8.235,0.9701;10.49,1763.6,3531.1,
+pol11s,day,ship,sqrt_wh/2,A*TTPF,4633,0.816,A=0.9268;N50=11.57,0.8926;10.08,0.9605;13.12,1755.7,3515.4,
+pol11s,day,buoy,w/2,A*TTPF,241,0.369,A=0.6199;N50=9.563,0.4084;5.829,0.7549;14.6,142.6,289.1,
+pol11s,day,buoy,w/2,A*TTPF*gate(k_struct),241,0.369,A=0.6844;N50=8.023;k_struct=0.03162,k_struct>=0.03162,k_struct<=0.03162,126.2,258.3,delta_nll vs no gate 16.4; grid 0.0001-1
+pol11s,day,buoy,w/2,A*TTPF*gate(z_clutter),241,0.369,A=0.7599;N50=8.163;z_clutter=0,z_clutter>=0,z_clutter<=0.5,121.5,249.0,delta_nll vs no gate 21.1; grid 0-8
+pol11s,day,buoy,w/2,A*TTPF*gate(c_min_dn),241,0.369,A=0.6358;N50=8.715;c_min_dn=10,c_min_dn>=5.623,c_min_dn<=13.34,138.5,283.1,delta_nll vs no gate 4.0; grid 0.1-31.6
+pol11s,day,buoy,min_wh/2,A*TTPF,241,0.369,A=0.6199;N50=9.563,0.4084;5.829,0.7549;14.6,142.6,289.1,
+pol11s,day,buoy,sqrt_wh/2,A*TTPF,241,0.369,A=0.6347;N50=13.93,0.4424;9.836,0.8176;20.44,134.8,273.6,
+pol11s,twilight,ship,w/2,A*TTPF,1028,0.563,A=0.659;N50=14.26,0.6186;4.899,1;27.83,670.3,1344.7,
+pol11s,twilight,ship,w/2,A*TTPF*gate(k_struct),1028,0.563,A=0.659;N50=14.26;k_struct=0.0001,k_struct>=0.0001,k_struct<=0.0002154,670.3,1346.7,delta_nll vs no gate -0.0; grid 0.0001-1
+pol11s,twilight,ship,w/2,A*TTPF*gate(z_clutter),1028,0.563,A=0.94;N50=10.26;z_clutter=0,z_clutter>=0,z_clutter<=0,762.1,1530.2,delta_nll vs no gate -91.7; grid 0-8
+pol11s,twilight,ship,w/2,A*TTPF*gate(c_min_dn),1028,0.563,A=0.659;N50=14.26;c_min_dn=0.1,c_min_dn>=0.1,c_min_dn<=0.1,673.9,1353.8,delta_nll vs no gate -3.6; grid 0.1-31.6
+pol11s,twilight,ship,min_wh/2,A*TTPF,1028,0.563,A=0.6687;N50=8.765,0.5689;5.953,1;15.93,655.8,1315.5,
+pol11s,twilight,ship,sqrt_wh/2,A*TTPF,1028,0.563,A=0.7164;N50=14.08,0.6066;9.842,1;21.01,635.3,1274.6,
+pol11s,night,ship,w/2,A*TTPF,1224,0.498,A=0.7488;N50=26.77,0.6175;2.386,1;55.98,760.0,1524.0,
+pol11s,night,ship,w/2,A*TTPF*gate(k_struct),1224,0.498,A=0.7488;N50=26.77;k_struct=0.0001,k_struct>=0.0001,k_struct<=0.0002154,760.0,1526.0,delta_nll vs no gate -0.0; grid 0.0001-1
+pol11s,night,ship,w/2,A*TTPF*gate(z_clutter),1224,0.498,A=0.8971;N50=20.68;z_clutter=0,z_clutter>=0,z_clutter<=0,983.9,1973.8,delta_nll vs no gate -223.9; grid 0-8
+pol11s,night,ship,w/2,A*TTPF*gate(c_min_dn),1224,0.498,A=0.7545;N50=26.76;c_min_dn=0.1,c_min_dn>=0.1,c_min_dn<=0.1,755.3,1516.5,delta_nll vs no gate 4.8; grid 0.1-31.6
+pol11s,night,ship,min_wh/2,A*TTPF,1224,0.498,A=0.792;N50=16.11,0.6922;4.743,0.9826;26.92,635.3,1274.6,
+pol11s,night,ship,sqrt_wh/2,A*TTPF,1224,0.498,A=0.7914;N50=21.74,0.6699;4.885,0.9828;38.15,679.4,1362.8,
+pol11s,night,buoy,w/2,A*TTPF,102,0.059,A=0.08867;N50=13.1,0.02161;7.019,0.1182;1.45e+04,22.1,48.3,not identifiable (CI > 2 decades)
+pol11s,night,buoy,w/2,A*TTPF*gate(k_struct),102,0.059,A=0.09386;N50=12.62;k_struct=0.03162,k_struct>=0.0001,k_struct<=0.04642,21.7,49.4,delta_nll vs no gate 0.5; grid 0.0001-1
+pol11s,night,buoy,w/2,A*TTPF*gate(z_clutter),102,0.059,A=0.1251;N50=12.63;z_clutter=0,z_clutter>=0,z_clutter<=1.75,22.6,51.2,delta_nll vs no gate -0.5; grid 0-8
+pol11s,night,buoy,w/2,A*TTPF*gate(c_min_dn),102,0.059,A=0.08868;N50=13.1;c_min_dn=0.1,c_min_dn>=0.1,c_min_dn<=0.1778,22.2,50.4,delta_nll vs no gate -0.1; grid 0.1-31.6
+pol11s,night,buoy,min_wh/2,A*TTPF,102,0.059,A=0.1091;N50=15.16,0.03117;10.28,1;2.501e+04,21.9,47.7,not identifiable (CI > 2 decades)
+pol11s,night,buoy,sqrt_wh/2,A*TTPF,102,0.059,A=0.1172;N50=21.87,0.03544;15.57,1;9.785e+04,21.4,46.8,not identifiable (CI > 2 decades)

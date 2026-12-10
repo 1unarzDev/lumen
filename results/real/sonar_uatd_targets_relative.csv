@@ -1,0 +1,18 @@
+freq,cls,method,n_pairs,n_blocks,d_excess_db_median,d_excess_ci95_lo,d_excess_ci95_hi,d_peak_db_median,d_range_m_median
+720k,cube,paired_same_frame,49,24,3.39,1.27,3.5,0.271456,-1.688
+720k,cylinder,unpaired_3-6m_gain_not_cancelled,43,,9.14,,,,
+720k,human body,paired_same_frame,351,82,2.24,1.47,2.72025,-0.613376,0.913
+720k,tyre,paired_same_frame,533,96,0.52,-0.8,1.97175,0.0,-1.345
+720k,circle cage,paired_same_frame,148,78,2.48,2.06925,3.59,-3.05354,-1.6665
+720k,square cage,paired_same_frame,274,79,4.765,4.33,5.15,0.534688,-1.117
+720k,metal bucket,paired_same_frame,338,55,11.62,9.68425,13.9,5.86565,-1.7445
+720k,plane,unpaired_3-6m_gain_not_cancelled,286,,14.635,,,,
+1200k,cube,paired_same_frame,378,129,2.845,1.90975,3.51075,-1.99502,1.1545
+1200k,cylinder,paired_same_frame,34,23,4.72,2.96,8.03,0.238029,0.838
+1200k,human body,paired_same_frame,631,131,2.6,0.67975,3.89,-0.145985,0.935
+1200k,tyre,paired_same_frame,551,126,-1.75,-2.74,-0.75925,-1.994058,1.237
+1200k,circle cage,paired_same_frame,544,106,2.08,-0.9605,4.2335,-1.375279,-0.414
+1200k,square cage,paired_same_frame,511,105,-0.88,-1.46075,-0.28,-6.916847,-1.032
+1200k,metal bucket,paired_same_frame,104,23,9.63,7.96275,11.60025,2.918866,-3.2175
+1200k,plane,unpaired_3-6m_gain_not_cancelled,268,,16.735,,,,
+1200k,rov,unpaired_3-6m_gain_not_cancelled,182,,15.94,,,,

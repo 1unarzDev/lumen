@@ -1,0 +1,5 @@
+cond,cls,n_detected_any_class,frac_correct_class,n_h_lt_24px,frac_correct_h_lt_24px
+day,ship,3782,1.000,434,1.000
+day,buoy,96,0.927,0,nan
+twilight,ship,579,1.000,89,1.000
+night,ship,610,1.000,28,1.000

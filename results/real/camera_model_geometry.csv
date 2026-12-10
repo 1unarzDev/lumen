@@ -1,0 +1,4 @@
+cls,n,H_m_p10,H_m_med,H_m_p90,W_m_p10,W_m_med,W_m_p90,slope_logh_logr,slope_logw_logr,r_min,r_max
+ship,2631,2.36,4.36,11.27,3.40,7.18,17.69,-0.48,-0.40,8,166
+buoy,58,5.80,6.31,7.97,2.21,2.89,3.21,-0.76,-0.72,35,133
+model n_px / measured w*h (identity),400,,1.0000,,,,,,,,
