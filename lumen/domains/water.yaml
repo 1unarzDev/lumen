@@ -1,0 +1,289 @@
+# lumen domain profile: submarine surveillance / underwater search in murky water (f0_spec §6).
+# PARAMS worker, 2026-12-01. Data only. Every number is traced in `sources` (dotted path -> citation or ASSUMPTION).
+# Tags: [V] = checked against the primary source / datasheet / manufacturer page on 2026-12-01.
+#       [V-ret] = checked on a retailer or reseller page (manufacturer does not publish it).
+#       [lit:X] = taken from docs/knowledge/lit/LIT_X (that file's own verification tag applies).
+#       ASSUMPTION = engineering judgement, with a one-line reason.
+# Units: sigma, sigma_ir in 1/m; power W; cost USD (2024-26 list, qty 1); mass kg (in air); E in lux (lm/m^2).
+# Band names deliberately reuse the placeholder names in lumen/params.py (dark, clear, moderate, turbid,
+# very_turbid) so the deep-merge leaves no placeholder band behind.
+
+name: water
+
+medium_bands:
+  # sigma = beam attenuation c at ~514-530 nm; omega = b/c; g = HG asymmetry matched to Petzold VSF.
+  dark:          {sigma: 0.0,   omega: 0.9,   g: 0.92, sigma_ir: null, attenuation_length_m: .inf, bb_frac: null}
+  clear:         {sigma: 0.151, omega: 0.247, g: 0.92, sigma_ir: null, attenuation_length_m: 6.6,  bb_frac: 0.044}
+  moderate:      {sigma: 0.25,  omega: 0.42,  g: 0.92, sigma_ir: null, attenuation_length_m: 4.0,  bb_frac: 0.02}
+  turbid:        {sigma: 0.398, omega: 0.551, g: 0.92, sigma_ir: null, attenuation_length_m: 2.5,  bb_frac: 0.013}
+  murky:         {sigma: 0.8,   omega: 0.72,  g: 0.92, sigma_ir: null, attenuation_length_m: 1.25, bb_frac: 0.016}
+  very_turbid:   {sigma: 1.5,   omega: 0.80,  g: 0.92, sigma_ir: null, attenuation_length_m: 0.67, bb_frac: 0.019}
+  harbour:       {sigma: 2.19,  omega: 0.833, g: 0.92, sigma_ir: null, attenuation_length_m: 0.46, bb_frac: 0.020}
+band_order: [dark, clear, moderate, turbid, murky, very_turbid, harbour]
+home_bands: [turbid, murky, very_turbid]     # experiment_design §3c home domain = turbid water
+
+modalities:
+  camera:
+    # Sony STARVIS IMX462-class low-light module in a flat-port housing (Blue Robotics Low-Light HD class).
+    fov_deg: 65.0            # 90 deg in-air lens / 1.33 flat-port refraction
+    f_px: 1223.0             # 960 / tan(65/2 deg) for 1920 px width
+    pixels_h: 1920
+    pixel_um: 2.9
+    read_noise_e: 1.0
+    qe: 0.8
+    f_number: 1.4
+    t_exp_s: 0.0333
+    k_cam: 363.0             # e- per pixel per exposure per (cd/m^2) of scene radiance; see sources
+    snr_th: 4.0
+    snr_s: 1.0
+    n50_px: 64.0             # recognition-level (confirm) pixels on target, Johnson recognition 4 cycles = 8 px
+    n_cap: 64.0
+    contrast_th: 0.36        # liminal veil contrast C_L (CALIB-F0 fit, water family; see sources)
+    power_w: 1.5
+    cost_usd: 150.0
+    mass_kg: 0.12
+  light:
+    # Blue Robotics Lumen-class subsea LED luminaire x2 (pair is the standard ROV fit).
+    flux_lm_max: 3000.0
+    eta_lm_per_w: 100.0
+    beam_half_deg: [10, 20, 40, 60]
+    s0_m: 0.25
+    s_max_m: 1.0             # B3 boom/mast maximum on an ROV-size frame
+    power_w_max: 30.0
+    cost_usd: 350.0
+    mass_kg: 0.4
+    units: 2
+  sonar:
+    # Default: Blueprint Oculus M750d imaging FLS, 750 kHz low-frequency mode (detection/cueing).
+    model: Oculus M750d (LF 750 kHz)
+    geometry: sector
+    fov_deg: 130.0
+    vfov_deg: 20.0
+    r_max_m: 120.0
+    r_min_m: 0.1
+    beam_deg: 1.0
+    update_hz: 10.0
+    pd_max: 0.9
+    pd_r50_m: 40.0
+    pd_slope: 8.0            # logistic width (m): P_d(r) = pd_max / (1 + exp((r - pd_r50_m)/pd_slope))
+    p_fa_per_clutter: 0.3    # per clutter object in FOV per scan (mine-like harbour clutter)
+    p_fa_background_per_100m2_scan: 0.002
+    pos_err_frac: 0.02       # 1 deg beam -> 1.7 % of range cross-range; range error negligible
+    medium_dependent: false  # K14: optical turbidity does not change 750 kHz detection
+    needs_los: true
+    power_w: 20.0
+    cost_usd: 30000.0
+    mass_kg: 0.98
+  sonar_options:
+    fls_hi_hf:
+      model: Oculus M750d (HF 1.2 MHz)
+      geometry: sector
+      fov_deg: 70.0
+      r_max_m: 40.0
+      beam_deg: 0.6
+      pd_max: 0.92
+      pd_r50_m: 25.0
+      pd_slope: 5.0
+      p_fa_per_clutter: 0.2
+      pos_err_frac: 0.012
+      power_w: 20.0
+      cost_usd: 30000.0
+      mass_kg: 0.98
+    scan_lo:
+      model: Blue Robotics Ping360 mechanical scanning sonar
+      geometry: scanning_sector
+      fov_deg: 360.0
+      beam_deg: 2.0
+      vfov_deg: 25.0
+      r_max_m: 50.0
+      r_min_m: 0.75
+      scan_period_s: 33.0      # full 360 deg at 50 m range setting; ~9 s at 2 m
+      pd_max: 0.8
+      pd_r50_m: 20.0
+      pd_slope: 5.0
+      p_fa_per_clutter: 0.45
+      pos_err_frac: 0.035
+      power_w: 5.0
+      cost_usd: 2850.0
+      mass_kg: 0.51
+    line_fls_lo:
+      model: Cerulean Omniscan 450 FS (single forward beam; image built from vehicle motion)
+      geometry: forward_line
+      fov_deg: 0.8
+      vfov_deg: 50.0
+      r_max_m: 120.0
+      ping_hz_at_30m: 20.0
+      pd_max: 0.8
+      pd_r50_m: 30.0
+      pd_slope: 8.0
+      p_fa_per_clutter: 0.45
+      pos_err_frac: 0.02
+      requires_motion: true
+      power_w: 10.0
+      cost_usd: 2550.0
+      mass_kg: 0.2
+    sidescan_lo:
+      model: Cerulean Omniscan 450 SS x2 (port + starboard)
+      geometry: sidescan
+      beam_deg: 0.5
+      vfov_deg: 50.0
+      r_max_m: 150.0
+      swath_each_side_m: 50.0  # practical at 10 pings/s and 0.5-1 m/s survey speed
+      nadir_gap_frac_of_altitude: 1.0
+      requires_motion: true
+      pd_max: 0.86
+      pd_r50_m: 35.0
+      pd_slope: 8.0
+      p_fa_per_clutter: 0.3
+      pos_err_frac: 0.01       # sonar geometry only; nav drift (platform.nav_sensing) dominates
+      power_w: 20.0
+      cost_usd: 5180.0
+      mass_kg: 0.36
+  photodiode:
+    # Ambient-light sensor (TSL2591-class): reads the light field only, no target detection.
+    sensitivity_lux_min: 0.0002
+    power_w: 0.01
+    cost_usd: 10.0
+    mass_kg: 0.01
+  compute:
+    # Onboard detector computer needed by any robot that runs a camera or sonar detector.
+    model: Jetson Orin Nano Super
+    power_w: 15.0
+    cost_usd: 249.0
+    mass_kg: 0.18
+
+platform:
+  model: BlueROV2-class (6-thruster, 300 m), run as an untethered AUV abstraction
+  speed_mps: 0.75            # search speed; max 1.5 m/s
+  speed_max_mps: 1.5
+  hotel_w: 15.0
+  move_w: 90.0
+  base_cost_usd: 5500.0      # BlueROV2 $5,200 + 18 Ah pack $450 - bundled camera ~$150
+  base_mass_kg: 11.0
+  battery_wh: 266.0
+  nav_sensing:
+    # Every robot type pays this (experiment_design §3b): DVL + depth + altimeter/obstacle echosounder.
+    components: [Cerulean DVL-75 all-in-one (DVL+IMU), Bar30 depth sensor, Ping2 echosounder]
+    cost_usd: 2545.0
+    power_w: 8.6
+    mass_kg: 0.95
+    drift_frac_of_distance: 0.05
+  nav_sensing_hi:
+    components: [Water Linked DVL A50, Bar30, Ping2]
+    cost_usd: 8545.0
+    power_w: 4.6
+    mass_kg: 0.39
+    drift_frac_of_distance: 0.01
+  comms:
+    model: Water Linked Modem M64 acoustic modem
+    bitrate_bps: 64
+    range_m: 200.0
+    latency_s: 0.5
+    cost_usd: 2050.0
+    power_w: 2.6
+    mass_kg: 0.13
+
+targets:
+  albedo_by_class: {dark: 0.05, grey: 0.15, light: 0.5, retro: 0.15}
+  retro_gain: 100.0          # peak gain over a Lambertian of the same albedo, at observation angle < ~1 deg
+  retro_obs_halfwidth_deg: 1.0
+  size_m: 1.0                # critical dimension (mine-like object, diver/body, debris item)
+  size_range_m: [0.5, 2.0]
+  thermal_signature: false
+
+clutter_density_per_100m2: [0.0, 0.5, 2.0]
+clutter_notes: harbour floor objects that are sonar-mine-like (tyres, rocks, debris); camera rejects them.
+
+calib:
+  # Tuned co-located (s0 = 0.25 m) light+camera, dark target (albedo 0.05-0.1), 1 m object, no ambient light.
+  # Rule: co-located systems image to 1-2 attenuation lengths (1/c - 2/c); separated light ~3/c (Jaffe 1988/1990/2001).
+  # CALIB-F0: anchors re-verified against Jaffe 1988 (primary); the 1-2 AL bands stand. Dark band is now derived.
+  headlamp_range_m_by_band:
+    dark:        [122.0, 154.0]   # derived pixel limit a f / sqrt(n50) = 152.9 m (control band; not an external anchor)
+    clear:       [6.5, 13.0]
+    moderate:    [4.0, 8.0]
+    turbid:      [2.5, 5.0]
+    murky:       [1.25, 2.5]
+    very_turbid: [0.67, 1.33]
+    harbour:     [0.45, 0.9]
+  separated_light_range_m_by_band:
+    clear: [13.0, 20.0]
+    moderate: [8.0, 12.0]
+    turbid: [5.0, 7.5]
+    murky: [2.5, 3.75]
+    very_turbid: [1.33, 2.0]
+    harbour: [0.9, 1.4]
+  rule_attenuation_lengths: {colocated: [1.0, 2.0], separated: [2.0, 3.0], range_gated_or_lls: [3.0, 7.0]}
+
+world_hint:
+  cell_m: 1.0
+  map_m: 40.0
+  t_max_s: 1800
+
+sources:
+  all: "per-field entries below; anything not listed is an ASSUMPTION"
+  medium_bands.clear: "Petzold 1972 (SIO Ref 72-78) clear ocean a=0.114 b=0.037 c=0.151 at 514 nm, via Mobley Light&Water Table 3.10/3.11 [V-partial: values agree across Mobley Ch.3, Appl. Opt. 2023/2024, Remote Sens. 2020]; bb_frac 0.044 ASSUMPTION-recall of the same table (only coastal/harbour columns seen)"
+  medium_bands.turbid: "Petzold 1972 coastal ocean a=0.179 b=0.219 c=0.398, omega=0.551, b_b/b=0.013 [V-partial; b_b/b column label inferred]"
+  medium_bands.harbour: "Petzold 1972 turbid harbour a=0.366 b=1.824 c=2.190, omega=0.833, b_b/b=0.020 [V-partial]"
+  medium_bands.moderate: "ASSUMPTION: interpolated between Petzold clear and coastal (omega linear in log c)"
+  medium_bands.murky: "ASSUMPTION: interpolated between Petzold coastal and harbour"
+  medium_bands.very_turbid: "ASSUMPTION: interpolated; c=1.5 is the upper end of the brief's 0.05-1.5 1/m range; LIT_A gives water c 0.05-3"
+  medium_bands.dark: "control band (no medium), per f0_spec §6 example; omega/g irrelevant at sigma=0"
+  medium_bands.g: "Petzold VSF mean cosine ~0.92-0.93 (Mobley 1994; Haltrin 2002) [not re-verified]; consistency check: HG g=0.92 gives b_b/b=0.018, matching Petzold 0.013-0.020 [derived]"
+  medium_bands.sigma_ir: "LWIR does not propagate in water (absorption ~1e3 1/m); thermal not offered underwater"
+  camera.fov_deg: "ASSUMPTION: 90 deg M12 low-light lens behind a flat port; FOV shrinks by refractive index 1.33"
+  camera.pixel_um: "Sony IMX462 2.9 um [lit:E V vendor pages]"
+  camera.read_noise_e: "QHY5III462 vendor: 0.5 e- at high gain (sHCG) [V-ret]; 1.0 e- used as conservative system value (ASSUMPTION)"
+  camera.qe: "QHY5III462M vendor 'peak QE over 80%' [V-ret]"
+  camera.f_number: "ASSUMPTION: typical low-light M12 lens f/1.2-1.6"
+  camera.t_exp_s: "ASSUMPTION: 30 fps video exposure"
+  camera.k_cam: "derived: k = (pi/(4N^2)) * A_px * t * 4.09e15 photon/lm(555 nm) * QE = 0.401*8.41e-12*0.0333*4.09e15*0.8 = 363 e-/(cd/m^2); N_sig = k*rho*E/pi*exp(-sigma r) with E in lux"
+  camera.snr_th: "Rose criterion SNR 3-5 [lit:A]; 4 chosen (ASSUMPTION within range)"
+  camera.snr_s: "ASSUMPTION: soft threshold width 1 SNR unit"
+  camera.n50_px: "Johnson 1958 criteria: detection 1, recognition 4, identification 6.4 cycles per critical dimension [lit:A Vollmerhausen V-partial]; 4 cycles x 2 px = 8 px -> 64 px area (confirm = recognition)"
+  camera.n_cap: "ASSUMPTION: detector gains no SNR beyond the recognition footprint"
+  camera.power_w: "IMX462 modules 0.8-2.1 W [lit:E V]"
+  camera.cost_usd: "IMX462 module $20-159 [lit:E V] + housing; ASSUMPTION $150 for a potted subsea low-light USB camera (Blue Robotics low-light HD camera class)"
+  camera.mass_kg: "ASSUMPTION: module 30-50 g [lit:E] + subsea housing"
+  light.flux_lm_max: "Blue Robotics Lumen >1500 lm, 15 W, 135 deg beam, $175 [lit:E V bluerobotics.com]; x2 units"
+  light.eta_lm_per_w: "Lumen 1500 lm / 15 W = 100 lm/W system [lit:E V]; LIT_E rule of thumb 75-135"
+  light.beam_half_deg: "f0_spec §6 beam set; native Lumen is 135 deg full (67 deg half); narrower beams need optics (ASSUMPTION: same lm/W)"
+  light.s0_m: "ASSUMPTION: BlueROV2 frame 0.34 m wide; lamps ~0.2-0.3 m from the camera; experiment_design B3 s0 0.2-0.5"
+  light.s_max_m: "ASSUMPTION: 1 m boom is the CSIRO/Jaffe-practice upper end on a small vehicle"
+  light.mass_kg: "ASSUMPTION: ~0.2 kg per subsea luminaire"
+  sonar.fov_deg: "Blueprint Oculus M-series datasheet: M750d 130 deg x 20 deg (750 kHz), 70 x 12 (1.2 MHz), 120/40 m max range, 0.1 m min, 512 beams, 1 deg / 0.6 deg angular res, 40 Hz max [V]"
+  sonar.power_w: "Oculus datasheet 10-35 W model/range dependent [V]; 20 W mid value ASSUMPTION"
+  sonar.mass_kg: "Oculus datasheet 980 g air [V]"
+  sonar.cost_usd: "no list price; Adorama/Scuba.com Chasing Oculus kit $34,450, B&H $34,999 (dated), used $19,900, BR forum 'closer to $30k' [V-ret]; $30,000 used"
+  sonar.pd_max: "sidescan/SAS ATR literature: 80-90 % P_d (SPIE 2765 ~80 %, Coastal Systems Station ~90 %, 86 % with 0.13 FA/image) [V-partial: search snippets]; FLS ATR is harder (Ferreira-type FLS ATR papers) -> 0.9 ceiling ASSUMPTION"
+  sonar.pd_r50_m: "ASSUMPTION: 1 deg beam -> 0.7 m cross-range cell at 40 m, i.e. a 1 m object spans ~1-2 beams; detection degrades past ~1/3 of max range in shallow cluttered water"
+  sonar.pd_slope: "ASSUMPTION"
+  sonar.p_fa_per_clutter: "ASSUMPTION anchored on: harbour clutter 'drastically increases PFa' (Heriot-Watt BioSonar Portland trial 2012), 5.6 FA/image sidescan (SPIE 2765); 0.3 per mine-like object per scan"
+  sonar.p_fa_background_per_100m2_scan: "ASSUMPTION anchored on DTIC ADA610141: 23 FA in 3.3 h of 850 kHz AUV sonar (mostly fish)"
+  sonar.pos_err_frac: "derived from datasheet angular resolution 1 deg (LF) / 0.6 deg (HF): r*tan(1 deg)=0.017 r"
+  sonar.medium_dependent: "f0_spec K14; acoustic absorption at 750 kHz ~0.2 dB/m is independent of optical turbidity (ASSUMPTION, standard sonar equation)"
+  sonar_options.fls_hi_hf: "Oculus datasheet HF figures [V]; pd/p_fa ASSUMPTION"
+  sonar_options.scan_lo: "Blue Robotics Ping360: 750 kHz, 50 m, 0.75 m min, 2x25 deg beam, 360 deg in 33 s at 50 m, 5 W max, 510 g, $2,850 [V bluerobotics.com via search]; pd/p_fa ASSUMPTION (lower resolution than Oculus -> more clutter confusion)"
+  sonar_options.line_fls_lo: "Blue Robotics store page Cerulean Omniscan 450 FS: 450 kHz, 120 m, 0.8 x 50 deg beam, 20 Hz to 30 m, 5-10 W, $2,550 [V]; mass ASSUMPTION; pd/p_fa ASSUMPTION"
+  sonar_options.sidescan_lo: "Cerulean Omniscan 450 SS: 450 kHz, 0.5x50 deg, 150 m slant, 20/10/5 pps at 30/50/140 m, 5-10 W, 180 g each, $2,590 each [V ceruleansonar.com via search]; x2; swath and pd/p_fa ASSUMPTION"
+  photodiode: "ASSUMPTION: ams TSL2591-class ambient light sensor (~188 microlux floor per datasheet, not re-verified), potted"
+  compute: "Jetson Orin Nano Super dev kit $249, 15/25 W modes on Super, 176 g with heatsink [V-ret jetsonhacks/cnx-software/electronics-lab]"
+  platform.speed_mps: "BlueROV2 max 1.5 m/s (3 kn) [V bluerobotics.com via search]; search speed half of max (ASSUMPTION)"
+  platform.hotel_w: "ASSUMPTION: Navigator/RPi flight computer + tilt + sensors baseline"
+  platform.move_w: "derived: BlueROV2 18 Ah 266 Wh pack gives ~2 h normal flying [V-ret] -> ~130 W total incl. lights; minus hotel and lights ~90 W at 0.75 m/s (ASSUMPTION split)"
+  platform.base_cost_usd: "BlueROV2 from $5,200 [V bluerobotics.com], 14.8 V 18 Ah battery $450 [V]; bundled camera value ~$150 removed (ASSUMPTION)"
+  platform.base_mass_kg: "ASSUMPTION: BlueROV2 ~10-11.5 kg in air"
+  platform.battery_wh: "14.8 V x 18 Ah = 266 Wh [V]"
+  platform.nav_sensing: "Cerulean DVL-75 all-in-one (DVL+IMU+electronics) EUR 3,199 / $1,999 baseline, 8 W avg, 730 g, 5 % distance CEP [V docs.ceruleansonar.com + distributors]; ~$2,000 used + Bar30 ~$85 (ASSUMPTION, not re-verified) + Ping2 $460, 0.5 W, 187 g [V bluerobotics.com]; sum $2,545"
+  platform.nav_sensing_hi: "Water Linked DVL A50 ~$8,000 (store $8,710 / 'from <$8,000'), 4 W avg, 170 g, +-1.01 % long-term [V waterlinked.com]"
+  platform.comms: "Water Linked Modem M64: $2,050, 64 bps, 200 m, ~2.6 W, 128 g, ~0.5 s latency [V store.waterlinked.com]"
+  targets.albedo_by_class: "ASSUMPTION: dark painted/fouled metal 0.05, silty grey 0.15, light 0.5; retro class = retro tape on a dark object (diffuse 0.15)"
+  targets.retro_gain: "ASSUMPTION anchored on ASTM D4956 Type I sheeting R_A ~70 cd/lx/m^2 at 0.2 deg observation vs Lambertian white 0.3 cd/lx/m^2 (~200x) [not re-verified]; 100x used because of fouling/water film"
+  targets.retro_obs_halfwidth_deg: "ASSUMPTION: R_A falls by ~10x between 0.2 and ~1-2 deg observation angle (sheeting tables, not re-verified)"
+  targets.size_m: "ASSUMPTION: MCM mine-like objects and bodies 0.5-2 m"
+  clutter_density_per_100m2: "ASSUMPTION: open seabed 0, harbour 0.5, wreck field 2 mine-like objects per 100 m^2 (no per-area FLS clutter statistic found; DTIC ADA610141 plots FA per 1000 m^2 but values unread)"
+  camera.contrast_th: "CALIB-F0 fit (water family, 1 global parameter): liminal veil contrast C = N_sig/(N_sig+B) for P_d; least squares in log(r50/band centre) on the Petzold-measured bands clear/turbid/harbour; held out moderate/murky/very_turbid all in band, separated-light anchor in band for clear/turbid/murky. Jaffe 1988 (Oceanography 1(2):40-41) [V primary]: co-located systems 'image well at 1 attenuation length, but they are contrast-limited at greater ranges'. 0.36 is ~20-40x human photopic liminal contrast (Koschmieder 0.02; black-disc 4.8/c -> 0.008, Zaneveld & Pegau 2003 Opt. Express 11:2997 [V]), i.e. an image-quality ('image well') criterion, not a threshold-detection one; conservative for camera range. Gate width contrast_s = 0.25 C_L (fixed shape)"
+  calib.headlamp_range_m_by_band.dark: "CALIB-F0: derived control band, not an external anchor. sigma=0 range is the Johnson recognition pixel limit a f/sqrt(n50) = 1.0 m x 1223 px / 8 = 152.9 m; SNR there is 17 (photon budget does not bind). The former [10,20] m ASSUMPTION contradicted the YAML's own k_cam/n50/size"
+  calib.headlamp_range_m_by_band: "Jaffe 1988 Oceanography 1(2):40-41 [V primary, CALIB-F0: 'coincident ... image well at 1 attenuation length, contrast-limited at greater ranges'; separated (3-5 m on ROVs) 'up to 2-3'] / Jaffe et al. 2001 Oceanography 14(3): adjacent light useful to 1-2 attenuation lengths; separated light ~3; LLS / range-gated 3-7 [V-partial: via patents US 7,940,444 / 9,019,503 quoting Jaffe 2001, plus Jaffe 1990 PDF]; dark band [10,20] m ASSUMPTION (power/pixel limited with 3000 lm, matches f0_spec example order)"
+  calib.separated_light_range_m_by_band: "Jaffe 2001 ~3 attenuation lengths with spatially separated flood light [V-partial]"
+  world_hint: "ASSUMPTION: f0_spec defaults"

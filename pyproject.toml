@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lumen"
+version = "0.0.1"
+description = "Active perception planning for environment-limited robot sensors"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "numba", "pyyaml"]
+
+[tool.setuptools.packages.find]
+include = ["lumen*"]
+
+[tool.setuptools.package-data]
+lumen = ["domains/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

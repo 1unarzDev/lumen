@@ -1,0 +1,214 @@
+# lumen domain profile: swarm SAR ground robots in building smoke, dust and darkness (f0_spec §6).
+# PARAMS worker, 2026-12-01. Data only. Tags as in water.yaml. sigma in 1/m; E in lux; cost USD; mass kg.
+# Visibility convention (indoor fire smoke, reflecting objects): Jin 1978 V = K/sigma with K = 3 (K 2-4 reflecting,
+# 5-10 light-emitting). soot_mg_m3 = sigma / 8.7 m^2/g (Mulholland & Croarkin 2000).
+# Band names reuse the lumen/params.py placeholder names (dark, dust, smoke).
+
+name: swarm
+
+medium_bands:
+  dark:             {sigma: 0.0,  omega: 0.9,  g: 0.85, sigma_ir: 0.0,    visibility_jin_m: .inf, soot_mg_m3: 0}
+  dust:             {sigma: 0.1,  omega: 0.9,  g: 0.70, sigma_ir: 0.05,   visibility_jin_m: 30.0, soot_mg_m3: 0, back_lobe: [0.011, 0.68]}
+  light_smoke:      {sigma: 0.15, omega: 0.30, g: 0.40, sigma_ir: 0.015,  visibility_jin_m: 20.0, soot_mg_m3: 17}
+  smoke:            {sigma: 0.4,  omega: 0.30, g: 0.40, sigma_ir: 0.040,  visibility_jin_m: 7.5,  soot_mg_m3: 46}
+  dense_smoke:      {sigma: 0.75, omega: 0.30, g: 0.40, sigma_ir: 0.075,  visibility_jin_m: 4.0,  soot_mg_m3: 86}
+  very_dense_smoke: {sigma: 1.5,  omega: 0.30, g: 0.40, sigma_ir: 0.150,  visibility_jin_m: 2.0,  soot_mg_m3: 172}
+  smoldering_smoke: {sigma: 0.4,  omega: 0.90, g: 0.60, sigma_ir: 0.008,  visibility_jin_m: 7.5,  soot_mg_m3: null}
+band_order: [dark, dust, light_smoke, smoke, dense_smoke, very_dense_smoke, smoldering_smoke]
+boundary_band: dense_smoke   # goal §7: visible-band sensing fails below ~4-5 m visibility; thermal crossover reported
+ir_to_vis_ratio: {flaming_soot: 0.1, flaming_soot_range: [0.05, 0.12], smoldering: 0.02, dust: 0.5}
+
+modalities:
+  camera:
+    fov_deg: 90.0
+    f_px: 960.0
+    pixels_h: 1920
+    pixel_um: 2.9
+    read_noise_e: 1.0
+    qe: 0.8
+    f_number: 1.4
+    t_exp_s: 0.0333
+    k_cam: 363.0
+    snr_th: 4.0
+    snr_s: 1.0
+    n50_px: 64.0
+    n_cap: 64.0
+    contrast_th: 0.02        # liminal veil contrast C_L (AIRCAL-F0: fog active-light detection anchors; see sources)
+    power_w: 1.5
+    cost_usd: 60.0
+    mass_kg: 0.03
+  light:
+    # XHP50.2-class LED headlamp with driver, optic and heatsink.
+    flux_lm_max: 1000.0
+    eta_lm_per_w: 100.0
+    beam_half_deg: [10, 20, 40, 60]
+    s0_m: 0.12
+    s_max_m: 0.3
+    power_w_max: 10.0
+    cost_usd: 40.0
+    mass_kg: 0.06
+  light_options:
+    lamp_hi: {flux_lm_max: 3000.0, eta_lm_per_w: 100.0, power_w_max: 30.0, cost_usd: 80.0, mass_kg: 0.15}
+  thermal:
+    model: FLIR Lepton 3.5
+    fov_deg: 57.0
+    pixels_h: 160
+    f_px: 147.0
+    dT_K: 10.0
+    dT_K_by_band: {dark: 10.0, dust: 10.0, light_smoke: 6.0, smoke: 5.0, dense_smoke: 4.0, very_dense_smoke: 3.0,
+                   smoldering_smoke: 8.0}
+    net_d_mK: 50.0
+    n50_px: 2.25             # FLIR TN_0002 detection: 1.5 px across the critical dimension
+    n_cap: 16.0
+    snr_th: 3.0
+    snr_s: 1.0
+    sigma_ir_by_band: {dark: 0.0, dust: 0.05, light_smoke: 0.015, smoke: 0.040, dense_smoke: 0.075,
+                       very_dense_smoke: 0.150, smoldering_smoke: 0.008}
+    p_fa_per_clutter: 0.25
+    thermal_confirms: false
+    person_detect_range_clear_m: 49.0
+    power_w: 0.65
+    cost_usd: 220.0
+    mass_kg: 0.02
+  radar:
+    model: TI IWR6843AOP
+    fov_deg: 120.0
+    r_max_m: 9.0
+    pd_max: 0.6
+    pd_r50_m: 7.0
+    pd_slope: 1.5
+    p_fa_per_clutter: 0.2
+    pos_err_frac: 0.05
+    walls_block: true
+    medium_dependent: false
+    power_w: 2.0
+    cost_usd: 210.0
+    mass_kg: 0.03
+  lidar:
+    model: Slamtec RPLIDAR C1 (2-D)
+    fov_deg: 360.0
+    r_max_m: 12.0
+    r_max_dark_target_m: 6.0
+    pd_max: 0.4
+    pd_r50_m: 4.0
+    pd_slope: 1.0
+    p_fa_per_clutter: 0.5
+    pos_err_frac: 0.01
+    fails_below_visibility_m: 5.0
+    power_w: 1.15
+    cost_usd: 80.0
+    mass_kg: 0.11
+  photodiode:
+    sensitivity_lux_min: 0.0002
+    power_w: 0.01
+    cost_usd: 7.0
+    mass_kg: 0.005
+  compute:
+    model: Raspberry Pi AI Kit (Hailo-8L, 13 TOPS) on the robot's Pi 5
+    power_w: 2.5
+    cost_usd: 70.0
+    mass_kg: 0.03
+
+platform:
+  model: modular mecanum ground rover (owner fleetscale-class module)
+  speed_mps: 0.45
+  speed_max_mps: 0.45
+  hotel_w: 5.0
+  move_w: 10.0
+  base_cost_usd: 400.0
+  base_mass_kg: 2.0
+  battery_wh: 55.0
+  nav_sensing:
+    components: [IMU, 2-D LiDAR (RPLIDAR C1), wheel odometry (in base)]
+    cost_usd: 95.0
+    power_w: 1.3
+    mass_kg: 0.12
+    fails_below_visibility_m: 5.0
+  nav_sensing_smoke:
+    components: [IMU, 60 GHz FMCW radar (IWR6843AOP), wheel odometry]
+    cost_usd: 225.0
+    power_w: 2.1
+    mass_kg: 0.05
+  comms:
+    model: ESP32 Wi-Fi/ESP-NOW mesh
+    cost_usd: 10.0
+    power_w: 0.5
+    mass_kg: 0.01
+    wall_loss_db: 6.0
+
+targets:
+  albedo_by_class: {dark: 0.07, light: 0.5, retro: 0.15}
+  retro_gain: 100.0
+  retro_obs_halfwidth_deg: 1.0
+  size_m: 0.5                # lying person, side-view critical dimension
+  thermal_signature: true
+
+clutter_density_per_100m2: [0.0, 1.0, 3.0]
+warm_clutter_density_per_100m2: [0.0, 0.2, 1.0]
+
+calib:
+  # AIRCAL-F0. No published ACTIVE-light seeing range exists for building smoke (Jin's K 2-4 is ambient-lit,
+  # passive). The F0 physics is validated on fog active-light anchors (drone.yaml calib.active_anchors; same
+  # kernel, only medium parameters differ); here the co-located range must fall in the smoke bound K = sigma r in
+  # [0.5, 4] (reflective signs in a bright room K 0.5-2, Cheung et al. 2026; Jin reflecting signs 2-4). The
+  # bands below are DERIVED control bands ([0.85, 1.15] x model r50, C_L = 0.02), not external anchors.
+  smoke_bound_sigma_r: [0.5, 4.0]
+  headlamp_range_m_by_band:
+    dark:             [48.0, 60.6]   # derived pixel limit a f / sqrt(n50) = 60.0 m (control band; not an external anchor)
+    dust:             [7.89, 10.7]
+    light_smoke:      [7.39, 9.99]
+    smoke:            [3.69, 4.99]
+    dense_smoke:      [2.38, 3.22]
+    very_dense_smoke: [1.48, 2]
+    smoldering_smoke: [3.31, 4.47]
+  thermal_person_range_m_by_band:   # Lepton 3.5 r50 from the env thermal model (calib.thermal_range, per-band dT since GEN-SENSORS fix); derived
+    dark: 49.0
+    dust: 49.0
+    light_smoke: 49.0
+    smoke: 49.0
+    dense_smoke: 46.2
+    very_dense_smoke: 26.7
+    smoldering_smoke: 49.0
+
+world_hint:
+  cell_m: 1.0
+  map_m: 40.0
+  t_max_s: 1800
+
+sources:
+  all: "per-field entries below; anything not listed is an ASSUMPTION"
+  medium_bands.back_lobe.dust: "AIRCAL-F0: back lobe (0.011, 0.68): p(180) = 1/(omega S) with mineral-dust lidar ratio S ~ 50-55 sr (Mueller et al. 2007; not re-verified); HG(0.7) ~2.7x low. Soot (omega 0.3): no lidar-ratio evidence of >2x -> HG kept."
+  modalities.thermal.n_cap: "ASSUMPTION: thermal hotspot SNR stops improving beyond ~4x the detection footprint"
+  medium_bands.sigma: "Jin 1978 visibility V = K/sigma, K = 3 reflecting (2-4), 8 emitting (5-10); 2025 PolyU replication (Fire Safety J.) confirms linearity, K higher in the dark [V-partial via search]"
+  medium_bands.soot_mg_m3: "Mulholland & Croarkin 2000, Fire Mater. 24(5):227-230: sigma_s = 8.7 +- 1.1 m^2/g at 633 nm for flame-generated soot (29 fuels) [V abstract via search]"
+  medium_bands.omega_soot: "ASSUMPTION from Bond & Bergstrom 2006 (Aerosol Sci. Tech.) fresh black carbon SSA ~0.2-0.3 at 550 nm [not re-verified]; 0.3 for building flaming smoke"
+  medium_bands.g_soot: "ASSUMPTION: soot aggregates g ~0.3-0.5 in the visible"
+  medium_bands.smoldering_smoke: "ASSUMPTION: smoldering (organic droplet) smoke omega ~0.9; Seader & Einhorn sigma_s 4.4 m^2/g smoldering vs 7.6 flaming [V-partial via search] -> different mass loading for the same sigma, so soot_mg_m3 null; it is the pre-registered high-omega sign-flip band (experiment_design §6)"
+  medium_bands.dust: "ASSUMPTION: mineral/plaster dust omega 0.9, g 0.7; coarse particles attenuate LWIR about half as much as the visible"
+  medium_bands.sigma_ir: "AIRCAL-F0: flaming soot LWIR/visible = 0.1 (sweep [0.05, 0.12]): Roessler & Faxvog 1980 JOSA 70:230 acetylene soot 9.8 m2/g at 514.5 nm vs 0.94 m2/g at 10.6 um = 0.096 [abstract]; diesel soot 1.2 m2/g at 10.6 um (Appl. Opt. 28:4071, 1989) [snippet]; Kim & Hamins 2018 J. Fire Sci. 36:97 (PMC5947849) 8-14 um FTIR transmittance > 0.8 where 780 nm fell to 0.07 (ratio <= ~0.1) [V]. Old 0.048 (Widmann 2003 power law extrapolated beyond its 2.8-4.1 um range) was ~2x low. Starr & Lattimer 2014 Fire Technol 50(6) (dissertation Table 3): thermal cameras no effect at sigma >= 2.3 /m over a 1.3 m layer; visible cameras degrade at sigma ~0.29 /m and fail at ~2.3 /m [V]."
+  camera: "as water.yaml (IMX462 [lit:E V]); 90 deg lens ASSUMPTION; cost $60 ASSUMPTION within $20-159 [lit:E V]"
+  light: "Cree XLamp XHP50.2 up to 2654 lm, 111-138 lm/W at 700 mA, $4-5 per package [lit:E V]; finished lamp ~100 lm/W [lit:E rule]; 1000 lm / $40 with driver+optic+heatsink ASSUMPTION"
+  light.s0_m: "ASSUMPTION: small rover, camera and lamp ~0.1-0.15 m apart"
+  thermal: "FLIR Lepton 3.5 [lit:E V]; AIRCAL-F0: n50 2.25 px (FLIR TN_0002, 1.5 px across); person range derived 0.5 m x 147 / 1.5 = 49 m. NOTE: env.py uses thermal.dT_K (10 K) for every band; dT_K_by_band is not read by the sim."
+  thermal.dT_K_by_band: "ASSUMPTION: clothed person ~30 C vs 20 C room = 10 K; hot smoke layer and heated surfaces cut the contrast in fire bands"
+  thermal.p_fa_per_clutter: "ASSUMPTION: radiators, hot debris, embers, other robots"
+  radar: "TI IWR6843AOP toolbox 9 m people config, ~2 W system, EVM $206.51 [V via search]; 26 GHz radar ranging survives thick smoke (Starr & Lattimer 2014; Kim, Starr, Lattimer 2015 Fire Technol 51:823) [V-partial]; walls block in F0 (LOS), pd_max 0.6 static victim ASSUMPTION"
+  lidar: "Slamtec RPLIDAR C1: 12 m white / 6 m black (10 %), 1.15 W, 110 g, $70-90 [V-ret]; fails below ~4-5 m visibility in smoke (Starr & Lattimer 2014) [lit:A V-partial]; person pd ASSUMPTION"
+  photodiode: "ASSUMPTION: TSL2591-class breakout"
+  compute: "ASSUMPTION: Raspberry Pi AI Kit (Hailo-8L) ~$70, ~2.5 W (vendor figures, not re-verified)"
+  platform.speed_mps: "owner hardware: modular rover nominal vx 0.45 m/s (~/fleetscale study 04 docs) [V local file]"
+  platform.hotel_w: "ASSUMPTION: Raspberry Pi 5 ~4-5 W + motor drivers idle"
+  platform.move_w: "ASSUMPTION: four small DC/mecanum drives at 0.45 m/s on flat floor"
+  platform.base_cost_usd: "ASSUMPTION: chassis + 4 motors + drivers + Pi 5 + 55 Wh pack, hobby-grade modular rover"
+  platform.base_mass_kg: "ASSUMPTION"
+  platform.battery_wh: "ASSUMPTION: 3S 5 Ah Li-ion = 55 Wh"
+  platform.nav_sensing: "RPLIDAR C1 $80 / 1.15 W / 110 g [V-ret] + IMU $15 ASSUMPTION; fails in dense smoke -> nav_sensing_smoke uses IWR6843 radar ($210, 2 W) [V]"
+  platform.comms: "ASSUMPTION: ESP32 module $5-10, ~0.5 W average; 6 dB per interior wall ASSUMPTION (2.4 GHz drywall-to-brick 3-12 dB)"
+  targets: "ASSUMPTION: as drone.yaml; firefighter turnout-gear retro trim for the retro class (NFPA 1971 trim, not re-verified)"
+  clutter_density_per_100m2: "ASSUMPTION: furniture/debris person-like shapes, 0/1/3 per 100 m^2 (empty, furnished, collapsed)"
+  warm_clutter_density_per_100m2: "ASSUMPTION"
+  camera.contrast_th: "AIRCAL-F0: C_L = 0.02 (= Koschmieder/human liminal contrast). With the Mie fog back lobe and the anchors' own geometry (0.85 m parallel offset) the fog active-light DETECTION anchors admit C_L in [0, ~0.07]: car-geometry sigma*r50 = 2.08/1.55/1.22/0.91 at V = 20/50/100/200 m for C_L 0.02 (anchors [1.5,2.8], [1.2,2.5], [1.0,2.0], [0.7,2.0]); C_L 0.1 gives 1.48/1.08 at V20/V50 (just below) and 0.36 gives 1.03/0.69 (fails). Kept separate from the water family (0.36): the water anchor (Jaffe 'image well') is an image-quality criterion, not detection; see docs/experiments/AIRCAL-F0. Sensitivity axis {0.02, 0.1, 0.36}."
+  calib.headlamp_range_m_by_band.dark: "CALIB-F0: derived control band, not an external anchor: Johnson recognition pixel limit a f/sqrt(n50) (former dark band was an unsourced ASSUMPTION that contradicted k_cam/n50/size)"
+  calib.headlamp_range_m_by_band: "AIRCAL-F0: derived control bands [0.85,1.15] x model r50 (C_L 0.02); no active-light smoke anchor exists in the literature (searched: Jin 1978/1997, Cheung et al. 2026 FSJ 159:104573 and 163:104779, Yamada et al. 2004, Collins et al. NISTIR 4399, Starr & Lattimer 2014): all are ambient-lit or self-luminous. Physics validated on fog active anchors (drone.yaml); smoke bound K in [0.5, 4] tested. Old bands were Jin passive K 2-4 / Jaffe transfers (ASSUMPTION)."
+  calib.thermal_person_range_m_by_band: "derived: calib.thermal_range with n50 2.25 and soot ratio 0.1"
+  world_hint: "f0_spec defaults"

@@ -1,0 +1,279 @@
+# lumen domain profile: SAR drones (2 kg quadrotor class) at night, in fog and in wildfire smoke (f0_spec §6).
+# PARAMS worker, 2026-12-01. Data only. Tags as in water.yaml: [V] primary checked 2026-12-01, [V-ret] retailer,
+# [lit:X] from docs/knowledge/lit/LIT_X, ASSUMPTION with reason. sigma in 1/m; E in lux; cost USD; mass kg.
+# Visibility convention (outdoor, distant dark objects): Koschmieder sigma = 3.912 / V_met.
+# Band names reuse the lumen/params.py placeholder names (dark, light_fog, fog, smoke) so no placeholder survives.
+
+name: drone
+
+medium_bands:
+  dark:        {sigma: 0.0,     omega: 0.95, g: 0.70, sigma_ir: 0.0005, visibility_m: 20000}
+  haze:        {sigma: 0.0039,  omega: 0.95, g: 0.70, sigma_ir: 0.0007, visibility_m: 1000, back_lobe: [0.010, 0.68]}
+  light_fog:   {sigma: 0.0196,  omega: 0.999, g: 0.85, sigma_ir: 0.0098, visibility_m: 200, back_lobe: [0.014, 0.68]}
+  fog:         {sigma: 0.078,   omega: 0.999, g: 0.85, sigma_ir: 0.039,  visibility_m: 50,  back_lobe: [0.014, 0.68]}
+  dense_fog:   {sigma: 0.196,   omega: 0.999, g: 0.85, sigma_ir: 0.098,  visibility_m: 20,  back_lobe: [0.014, 0.68]}
+  thick_fog:   {sigma: 0.326,   omega: 0.999, g: 0.85, sigma_ir: 0.163,  visibility_m: 12,  back_lobe: [0.014, 0.68]}
+  light_smoke: {sigma: 0.0078,  omega: 0.90, g: 0.60, sigma_ir: 0.00066, visibility_m: 500}
+  smoke:       {sigma: 0.039,   omega: 0.90, g: 0.60, sigma_ir: 0.0013, visibility_m: 100}
+  dense_smoke: {sigma: 0.156,   omega: 0.88, g: 0.60, sigma_ir: 0.0036, visibility_m: 25}
+band_order: [dark, haze, light_fog, fog, dense_fog, thick_fog, light_smoke, smoke, dense_smoke]
+ir_to_vis_ratio: {haze: 0.05, fog: 0.5, fog_range: [0.3, 1.0], wildfire_smoke: 0.02, wildfire_smoke_range: [0.01, 0.05],
+                  clear_air_floor: 0.0005}
+
+modalities:
+  camera:
+    # STARVIS IMX462-class module, 60 deg lens for 30-60 m search altitude; 1/60 s against motion blur at 5 m/s.
+    fov_deg: 60.0
+    f_px: 1663.0
+    pixels_h: 1920
+    pixel_um: 2.9
+    read_noise_e: 1.0
+    qe: 0.8
+    f_number: 1.4
+    t_exp_s: 0.0167
+    k_cam: 181.0
+    snr_th: 4.0
+    snr_s: 1.0
+    n50_px: 64.0
+    n_cap: 64.0
+    contrast_th: 0.02        # liminal veil contrast C_L (AIRCAL-F0: fog active-light detection anchors; see sources)
+    power_w: 1.5
+    cost_usd: 100.0
+    mass_kg: 0.04
+  light:
+    # Drone spotlight, CZI GL10 class (3200 lm, 36 W, 130 g).
+    flux_lm_max: 3200.0
+    eta_lm_per_w: 89.0
+    beam_half_deg: [10, 20, 40, 60]
+    s0_m: 0.15
+    s_max_m: 0.5
+    power_w_max: 36.0
+    cost_usd: 350.0
+    mass_kg: 0.13
+  light_options:
+    spot_hi: {model: CZI GL60 Plus class, flux_lm_max: 13400.0, eta_lm_per_w: 105.0, power_w_max: 128.0,
+              cost_usd: 1500.0, mass_kg: 0.75}
+  thermal:
+    # Default: Teledyne FLIR Lepton 3.5 (cheap team modality). Cue only (warm animals, rocks, embers).
+    model: FLIR Lepton 3.5
+    fov_deg: 57.0
+    pixels_h: 160
+    f_px: 147.0              # 80 / tan(28.5 deg)
+    dT_K: 8.0
+    net_d_mK: 50.0
+    n50_px: 2.25             # FLIR TN_0002 detection: 1.5 px across the critical dimension (50 %) -> 2.25 px area
+    n_cap: 16.0
+    snr_th: 3.0
+    snr_s: 1.0
+    sigma_ir_by_band: {dark: 0.0005, haze: 0.0007, light_fog: 0.0098, fog: 0.039, dense_fog: 0.098,
+                       thick_fog: 0.163, light_smoke: 0.00066, smoke: 0.0013, dense_smoke: 0.0036}
+    p_fa_per_clutter: 0.3    # per warm clutter object in FOV per look
+    thermal_confirms: false
+    person_detect_range_clear_m: 59.0
+    power_w: 0.65            # 0.15 W nominal, 0.65 W during shutter; plus breakout
+    cost_usd: 220.0
+    mass_kg: 0.02
+  thermal_options:
+    thermal_hi:
+      model: FLIR Boson 640 14 mm (32 deg)
+      fov_deg: 32.0
+      pixels_h: 640
+      f_px: 1116.0
+      dT_K: 8.0
+      net_d_mK: 50.0
+      n50_px: 4.0
+      person_detect_range_clear_m: 380.0
+      power_w: 1.0
+      cost_usd: 4465.0
+      mass_kg: 0.03
+    # D0121 versioned fixes (W8, 2026-12-05): new entries; thermal_hi above is kept unchanged for reproducibility.
+    boson640_pro:
+      model: FLIR Boson 640 radiometric 14 mm (32 deg), professional grade (20640A032-6PARX)
+      fov_deg: 32.0
+      pixels_h: 640
+      f_px: 1116.0
+      dT_K: 8.0
+      net_d_mK: 50.0
+      n50_px: 4.0
+      person_detect_range_clear_m: 380.0
+      power_w: 1.0
+      cost_usd: 5393.0
+      mass_kg: 0.03
+    boson640_consumer:
+      model: FLIR Boson 640 radiometric 14 mm (32 deg), consumer grade (20640A032-6CARX)
+      fov_deg: 32.0
+      pixels_h: 640
+      f_px: 1116.0
+      dT_K: 8.0
+      net_d_mK: 60.0
+      n50_px: 4.0
+      person_detect_range_clear_m: 380.0
+      power_w: 1.0
+      cost_usd: 4334.0
+      mass_kg: 0.03
+  radar:
+    # 60 GHz FMCW (TI IWR6843AOP class). Smoke/fog-transparent. Static (unconscious) people are hard -> low pd_max.
+    model: TI IWR6843AOP
+    fov_deg: 120.0
+    r_max_m: 20.0
+    pd_max: 0.6
+    pd_r50_m: 12.0
+    pd_slope: 3.0
+    p_fa_per_clutter: 0.2
+    pos_err_frac: 0.05
+    medium_dependent: false
+    power_w: 2.0
+    cost_usd: 210.0
+    mass_kg: 0.03
+  lidar:
+    # Livox Mid-360. Geometry cue for a person-sized object; fails in smoke below ~4-5 m visibility.
+    model: Livox Mid-360
+    fov_deg: 360.0
+    r_max_m: 40.0
+    pd_max: 0.5
+    pd_r50_m: 20.0
+    pd_slope: 5.0
+    p_fa_per_clutter: 0.4
+    pos_err_frac: 0.01
+    fails_below_visibility_m: 5.0
+    power_w: 6.5
+    cost_usd: 749.0
+    mass_kg: 0.265
+  photodiode:
+    sensitivity_lux_min: 0.0002
+    power_w: 0.01
+    cost_usd: 10.0
+    mass_kg: 0.005
+  compute:
+    model: Jetson Orin Nano Super
+    power_w: 15.0
+    cost_usd: 249.0
+    mass_kg: 0.18
+
+platform:
+  model: 2 kg forest-SAR quadrotor (X500-class airframe, Pixhawk, GNSS)
+  speed_mps: 5.0
+  speed_max_mps: 15.0
+  hotel_w: 180.0             # hover 170 W + avionics 10 W at 2.0 kg take-off mass
+  move_w: 0.0                # forward flight at 5 m/s ~ hover power
+  mass_power_w_per_kg: 128.0 # dP_hover/dm = 1.5 P/m (momentum theory P ~ m^1.5)
+  base_cost_usd: 1200.0
+  base_mass_kg: 2.0
+  payload_max_kg: 0.8
+  battery_wh: 111.0
+  nav_sensing:
+    components: [optical-flow + ToF rangefinder, companion computer (RPi 5 class), forward 60 GHz obstacle radar]
+    cost_usd: 330.0
+    power_w: 7.5
+    mass_kg: 0.10
+    gnss: true
+  comms:
+    model: 900 MHz / 2.4 GHz telemetry-mesh radio (RFD900x class)
+    cost_usd: 250.0
+    power_w: 3.0
+    mass_kg: 0.05
+
+targets:
+  albedo_by_class: {dark: 0.07, light: 0.5, retro: 0.15}
+  retro_gain: 100.0
+  retro_obs_halfwidth_deg: 1.0
+  size_m: 0.6                # top-down critical dimension of a person
+  thermal_signature: true
+
+clutter_density_per_100m2: [0.0, 0.05, 0.2]
+warm_clutter_density_per_100m2: [0.0, 0.02, 0.1]
+
+calib:
+  # AIRCAL-F0. External validation = active_anchors (fog, co-located/near-co-located active light, DETECTION of a
+  # dark target), run with this profile's camera + 3200-lm light in the anchors' geometry (light 0.85 m lateral,
+  # aimed parallel: vehicle headlamp vs eye). headlamp_range_m_by_band below are DERIVED control bands
+  # ([0.85, 1.15] x the validated model's r50 at the drone geometry s0 = 0.15 m, C_L = 0.02), not external anchors.
+  active_anchors:
+    - {id: gallen2011_V50, V_m: 50,  sigma_r: [1.2, 2.5], kind: "active, detection, human (VL=7) + RGB camera"}
+    - {id: lidar_pinchon_V20, V_m: 20, sigma_r: [1.5, 2.8], kind: "active, detection, lidar last return + RGB pedestrian"}
+    - {id: gallen2011_V100, V_m: 100, sigma_r: [1.0, 2.0], kind: "active, detection, power/threshold-limited (system-specific)"}
+    - {id: gallen_bullough_V200, V_m: 200, sigma_r: [0.7, 2.0], kind: "active, detection, power/threshold-limited (system-specific)"}
+  active_anchor_geometry: {s_m: 0.85, aim: parallel, medium: {omega: 0.999, g: 0.85, back_lobe: [0.014, 0.68]}}
+  smoke_bound_sigma_r: [0.5, 4.0]   # no active-light smoke anchor exists; bound applied where sigma * r_pixel >= 3
+  headlamp_range_m_by_band:
+    dark:        [99.8, 126.0]    # derived pixel limit a f / sqrt(n50) = 124.7 m (control band; not an external anchor)
+    haze:        [62.8, 85]
+    light_fog:   [25.5, 34.5]
+    fog:         [10.1, 13.7]
+    dense_fog:   [5.38, 7.28]
+    thick_fog:   [3.78, 5.12]
+    light_smoke: [50, 67.7]
+    smoke:       [18.3, 24.7]
+    dense_smoke: [6.94, 9.38]
+  thermal_person_range_m_by_band:   # Lepton 3.5 r50 from the env thermal model (calib.thermal_range); derived
+    dark: 58.8
+    haze: 58.8
+    light_fog: 58.8
+    fog: 58.8
+    dense_fog: 46.4
+    thick_fog: 30.8
+    light_smoke: 58.8
+    smoke: 58.8
+    dense_smoke: 58.8
+
+# D0121 versioned parameter entries (W8, 2026-12-05). Not read by default; an experiment opts in by name, so
+# earlier results stay reproducible. burn_smoke_lwir_v2: LWIR (8-14 um) / visible extinction ratio for flaming soot;
+# the thermal-conditions map (docs/v2/S0/THERMAL_CONDMAP_PREREG.md) uses ratio_registered.
+param_versions:
+  burn_smoke_lwir_v2:
+    applies_to_bands: [light_smoke, smoke, dense_smoke]
+    ratio_bracket: [0.085, 0.096]
+    ratio_registered: 0.096
+    supersedes_for_opt_in: ir_to_vis_ratio.wildfire_smoke (0.02, kept)
+world_hint:
+  cell_m: 2.0
+  map_m: 200.0
+  altitude_m: 30.0
+  t_max_s: 1200
+
+sources:
+  all: "per-field entries below; anything not listed is an ASSUMPTION"
+  calib.active_anchors: "Gallen, Dumont, Hautiere 2011 ISAL (hautiere-isal11.pdf, Fig. 4) human driver model, headlamps 0.65 m / eye 1.5 m, 0.18 m 6 % target, detection at VL = 7: low beam V50 19 m (sigma r 1.49), high 16 m (1.25), V100 26-28 m (1.0-1.1), V200 35-40 m (0.68-0.78) [V full text]; Pinchon et al. 2016 SIA Vision (hal-01406023) RGB with headlights, dark pedestrian at 25 m visible down to V = 47+-10 m (sigma r 2.1, 1.7-2.6) [V]; Bijelic, Gruber, Ritter 2018 IEEE IV (arXiv 1912.03251) lidar last return on a 0.5 m panel: V 11-27 m -> sigma r 1.8-2.5 [V]; Bijelic et al. 2018 IEEE IV (arXiv 1912.03238) headlamp-lit camera, 5 vs 90 % targets still separable (contrast 0.14) at sigma r 1.4, V 55 [V]; Bullough & Rea 2016 Sci. World J. doi:10.1155/2016/4687816 V200, 0.1-reflectance target at 100 m (sigma r 1.96) marginal [V]. V >= 100 anchors are power/threshold-limited (system-specific): loose."
+  medium_bands.back_lobe.haze: "AIRCAL-F0: back lobe (0.010, 0.68) sets p(180) = 1/(omega S) with continental/urban aerosol lidar ratio S ~ 50 sr (Mueller et al. 2007 JGR 112:D16202; not re-verified); HG(0.7) is ~2.6x low. Wildfire smoke: S 46-70 sr gives p(180) 1.3-1.9x HG(0.6) -> no lobe (inside the 2x tolerance)."
+  medium_bands.back_lobe.fog: "AIRCAL-F0: two-term HG back lobe (beta 0.014, g2 0.68) fitted to Lorenz-Mie (lumen.photometry.mie, BHMIE; water index Hale & Querry 1973) for a gamma (alpha 6) radiation fog, r_eff 6 um: HG(0.85) under-predicts 160-180 deg scattering 3-12x (glory); the lobe matches Mie within ~0.8-1.8x there. Mie lidar ratio 19-24 sr matches liquid-cloud 18.8 sr (O'Connor et al. 2004). Side scatter 90-120 deg stays ~3x too high under HG (pessimistic for separated lights)."
+  modalities.thermal.n_cap: "ASSUMPTION: thermal hotspot SNR stops improving beyond ~4x the detection footprint"
+  medium_bands.sigma: "Koschmieder 1924 V = 3.912/sigma [lit:A V-partial]"
+  medium_bands.fog.omega_g: "fog droplets: omega ~1 in the visible, Mie g ~0.85 [lit:A gives g 0.8-0.95 for water and fog]; ASSUMPTION within range"
+  medium_bands.haze: "ASSUMPTION: continental haze aerosol omega 0.95, g 0.7 (standard aerosol values, not re-verified)"
+  medium_bands.smoke.omega_g: "ASSUMPTION from Reid et al. 2005 (ACP) biomass-burning review: omega(550) ~0.8-0.95, g ~0.55-0.65 [not re-verified]"
+  medium_bands.sigma_ir.fog: "AIRCAL-F0: LWIR/visible = 0.5 (radiation fog), sweep [0.3, 1.0]. Arnulf et al. 1957 JOSA 47:491 Table IV (perception distance 0.55 vs 10 um): small-drop fog 0.38, stable large-drop fog 0.54, very small drops 0.05 [V abstract table]; Nebuloni 2005 Appl. Opt. 44:3795 ~0.5 below a few hundred m visibility [abstract]; Mie (lumen.photometry.mie) 8-14 um band mean 0.29/0.50/0.69 for r_eff 3/4.5/6 um, ~1.0 for advection fog r_eff 9-12 um. Pinchon et al. 2016 (hal-01406023) LWIR saw a dark-clothed pedestrian at 25 m down to V = 15+-4 m vs RGB 47+-10 m [V full text]. HIGH-IMPACT: advection/sea fog ratio ~1 is a separate regime."
+  medium_bands.sigma_ir.smoke: "AIRCAL-F0: 0.02 x visible kept, sweep [0.01, 0.05]: no measured 10 um/visible ratio for biomass smoke found; Rayleigh estimate for sub-micron organics (k ~0.1 at 10 um, Sutherland & Khanna 1991) gives 0.01-0.03; fine-mode smoke treated as negligible in the thermal IR (Gumber et al. 2024 ACP 24:1231). Dense near-fire plumes with coarse particles can exceed this. UNVERIFIED ratio."
+  medium_bands.sigma_ir.dark: "ASSUMPTION: clear-air LWIR water-vapour continuum ~5e-4 1/m (~5 % per 100 m)"
+  camera: "as water.yaml camera (IMX462 [lit:E V], QHY read noise/QE [V-ret]); fov 60 deg ASSUMPTION for altitude; t_exp 1/60 ASSUMPTION; k_cam derived = 363 x (1/60)/(1/30) = 181 e-/(cd/m^2)"
+  camera.cost_usd: "IMX462 module $20-159 [lit:E V]; $100 ASSUMPTION mid"
+  light: "CZI GL10 3200 lm / 36 W / 130 g; GL60 Plus 13,400 lm / 128 W / 750 g [lit:E V-partial retailer]; cost $350 and $1,500 ASSUMPTION (JZ T90 128 W listed $2,199 [lit:E])"
+  light.s0_m: "ASSUMPTION: camera and spotlight on the same gimbal/underside, ~0.15 m apart on a 2 kg frame"
+  thermal: "FLIR Lepton 3.5: 160x120, 57 deg HFOV, <50 mK, 150 mW (650 mW in shutter), $172 core [lit:E V]; +$48 breakout ASSUMPTION"
+  thermal.dT_K: "ASSUMPTION: clothed person vs night ground apparent contrast 5-10 K"
+  thermal.n50_px: "AIRCAL-F0: Teledyne FLIR Tech Note TN_0002: 50 % detection needs 1.5 px across the critical dimension (recognition 6, identification 12) -> n50 = 2.25 px area (was 4 px, which gave r50 44 m against the YAML's own 64 m). Cue-grade (human-observer) criterion; an automated detector needing ~10 px across would give 9-12 m: SENSITIVITY."
+  thermal.person_detect_range_clear_m: "derived: 0.6 m x f_px 147 / 1.5 px = 59 m (FLIR TN_0002 criterion; FLIR's own 0.75 m critical dimension gives ~80 m)"
+  thermal.p_fa_per_clutter: "ASSUMPTION: warm animals/rocks/embers look like a person at 2-4 px"
+  thermal_options.thermal_hi: "FLIR Boson 640: 12 um VOx, 14 mm 32 deg, <60/50/40 mK grades, ~1 W (640), $4,465 consumer grade [V-ret oemcameras/flircameras]; range derived 0.6/(1.5 x 0.87 mrad)=460 m, 380 used for 0.5 m worst aspect"
+  radar: "TI IWR6843AOP: TI table 49 m max people range but TI E2E: AoP 'will struggle past 20-25 m', toolbox 9 m config; ~1.2-1.75 W chip, ~2 W system; EVM $206.51 DigiKey [V TI datasheet/E2E via search]; pd_max 0.6 for static victims ASSUMPTION (Doppler radar needs motion/vital-sign micro-Doppler); smoke-robust per Starr & Lattimer 2014 / Kim et al. 2015 (26 GHz radar ~6 % range change in thick smoke) [V-partial]"
+  lidar: "Livox Mid-360 6.5 W, 265 g, ~$749 [lit:E V]; 40 m at 10 % reflectivity (vendor, not re-verified); fails below 4-5 m visibility in smoke: Starr & Lattimer, Fire Technol 50(6):1459-1481, 2014, DOI 10.1007/s10694-013-0356-3 [lit:A V-partial; citation V via search]; pd/p_fa ASSUMPTION"
+  photodiode: "ASSUMPTION: TSL2591-class"
+  compute: "Jetson Orin Nano Super $249, 15-25 W [V-ret]"
+  platform.hotel_w: "derived from DJI Matrice 30T: 3.77 kg, 2x131.6 Wh TB30, ~36 min hover [V-ret, DJI spec via retailers] -> ~440 W at 3.77 kg; P ~ m^1.5 -> ~170 W at 2.0 kg (ASSUMPTION scaling) + 10 W avionics"
+  platform.move_w: "ASSUMPTION: multirotor power at 5 m/s is within ~5 % of hover (induced-power drop offsets drag)"
+  platform.mass_power_w_per_kg: "derived from P ~ m^1.5 at 180 W, 2 kg"
+  platform.base_cost_usd: "ASSUMPTION: X500-class airframe + Pixhawk-class FC + GNSS + motors/ESCs + 111 Wh pack, no payload"
+  platform.battery_wh: "ASSUMPTION: 6S 5 Ah LiPo = 111 Wh, typical for 2 kg class"
+  platform.speed_mps: "ASSUMPTION: 5 m/s search speed for camera/thermal sweep at 30-60 m AGL"
+  platform.nav_sensing: "ASSUMPTION: flow+ToF $40/0.5 W, RPi 5 $80/5 W, IWR6843 obstacle radar $210/2 W [radar V above]; GNSS/IMU/baro are in base_cost"
+  platform.comms: "ASSUMPTION: RFD900x-class radio ~$250, ~3 W transmit average"
+  targets: "ASSUMPTION: dark clothing 0.05-0.1, light 0.5; retro = hi-vis vest retro bands (ASTM D4956 / EN ISO 20471 class sheeting, not re-verified)"
+  clutter_density_per_100m2: "ASSUMPTION: camera-rejectable person-like objects in forest (logs, packs, rocks)"
+  warm_clutter_density_per_100m2: "ASSUMPTION: deer/animals, sun-heated rocks, embers"
+  camera.contrast_th: "AIRCAL-F0: C_L = 0.02 (= Koschmieder/human liminal contrast). With the Mie fog back lobe and the anchors' own geometry (0.85 m parallel offset) the fog active-light DETECTION anchors admit C_L in [0, ~0.07]: car-geometry sigma*r50 = 2.08/1.55/1.22/0.91 at V = 20/50/100/200 m for C_L 0.02 (anchors [1.5,2.8], [1.2,2.5], [1.0,2.0], [0.7,2.0]); C_L 0.1 gives 1.48/1.08 at V20/V50 (just below) and 0.36 gives 1.03/0.69 (fails). Kept separate from the water family (0.36): the water anchor (Jaffe 'image well') is an image-quality criterion, not detection; see docs/experiments/AIRCAL-F0. Sensitivity axis {0.02, 0.1, 0.36}."
+  calib.headlamp_range_m_by_band.dark: "CALIB-F0: derived control band, not an external anchor: Johnson recognition pixel limit a f/sqrt(n50) (former dark band was an unsourced ASSUMPTION that contradicted k_cam/n50/size)"
+  calib.headlamp_range_m_by_band: "AIRCAL-F0: derived control bands [0.85,1.15] x model r50 (C_L 0.02, Mie back lobe in fog/haze); the model is validated externally by calib.active_anchors (test_f0_calib::test_fog_active_anchor). Old bands were [1/sigma, 2/sigma] Jaffe transfers and Koschmieder/Jin passive rules (ASSUMPTION)."
+  calib.thermal_person_range_m_by_band: "derived: calib.thermal_range (env thermal model) with n50 2.25 and the corrected sigma_ir"
+  world_hint: "ASSUMPTION"
+  thermal_options.boson640_pro: "FLIR Boson datasheet 102-2013-40 Rel 340 (03/2021): p.125 Table 11 (20640A032: 32.0x25.6 deg, f/1.00, 14.0 mm), p.127 Table 13 (professional <50 mK, consumer <60 mK, industrial <40 mK), p.16 (power 500-1550 mW, config/temperature dependent), p.1 (60 Hz / 8.6 Hz). Price: radiometric 32 deg professional $5,393, consumer $4,334 (flircameras.com / groupgets listings, retrieved 2026-12-05) [V-ret]. D0121; see docs/v2/S0/THERMAL_SOURCES.md"
+  thermal_options.boson640_consumer: "as boson640_pro; consumer grade NETD <60 mK (Table 13, p.127), $4,334 [V-ret]"
+  param_versions.burn_smoke_lwir_v2: "Kim & Hamins 2018, J. Fire Sci. 36(2):97 (NIST pub 923864): propene soot, 0.305 m cell (p.3); 780 nm transmittance down to 0.072 (p.9 Table 2); 8-14 um FTIR transmittance > 0.8 outside fuel lines (p.13 Fig. 9) -> ratio <= 0.085. Roessler & Faxvog 1980, JOSA 70:230 (abstract): acetylene soot 9.8 m2/g at 0.5145 um vs 0.94 m2/g at 10.6 um -> 0.096. Registered 0.096 (upper end: least favourable to thermal). Flaming soot, not measured biomass smoke (biomass ratio UNSOURCED). D0121"

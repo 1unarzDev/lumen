@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+
+# raw render arrays (regenerable)
+papers/lumen_v0/renders/*.npz
+.tmp/
+.venv/
+results/tr/
+results/real/sonar_uatd_background_cells.csv
