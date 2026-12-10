@@ -1,0 +1,40 @@
+\section{Ongoing work}\label{sec:ongoing}
+
+Because every sensor enters only through its capability table, lumen is built to carry over to any platform or team whose
+sensors complement each other, down to swarms in which most robots sense little, where coordination stands in for the
+hardware a robot does not carry.
+
+\emph{Teams.} Teams are designed and implemented in the same framework (Section~\ref{sec:system}): each robot plans on
+its teammates' last announced plans and contacts, received over modelled acoustic links with the bitrate, range,
+latency and loss of real modems, so a sonar robot's contact becomes a reason for the camera robot to look. Their
+evaluation is next, with one camera ROV among sonar-only teammates and a full ASV among lidar-only boats over radio. The
+open question there is when to talk: robots that predict their teammates and transmit only when a message would change
+a teammate's plan treat communication itself as a value-of-information decision.
+
+\emph{Where lumen pays, and how hard it can be pushed.} The next evaluations map lumen's margin across fog
+visibility, water turbidity and ambient light, measure what steering the lamp's aim and power adds on top of where
+lumen looks, and run an adversarial stress suite built to break the system: dense fog in which lidar memory collapses,
+plumes that a single medium estimate cannot represent, movers faster than the belief's motion model, and every true
+sensor at the worst corner of its calibration range.
+
+\emph{Drones.} Search-and-rescue drones carry a camera and lidar, and the sparse anchor drones of a larger swarm carry
+fewer sensors still. A thermal camera finds people at night through smoke and light fog, where a visible camera
+cannot, so the thermal model of Section~\ref{sec:models} enters as one more capability table. The test is whether a few
+well-equipped drones can direct many sparse ones.
+
+\emph{Modular robots and arrangement.} On a modular robot only a few modules carry cameras, some carry lidar and some
+carry lights, and fog or dust changes where a light should sit, much as a lamp is placed on an arm. The second level
+of the problem, arrangement, chooses mounts and assignments at matched cost and mass with the scheduler in the loop,
+so that each candidate design is scored by the picture its own plans produce. Its output is a set of design rules: lamp
+offset against turbidity and range, mast height against lidar ring spacing, and when a thermal camera or a second
+camera robot is worth its cost.
+
+\emph{A learned policy.} The scheduler's proposer and evaluator split is what expert iteration needs: a network over
+robots, tracks, frontiers and capability tables, trained on the planner's choices, proposes macro-actions that the
+lookahead then improves. Because it reads capability tables rather than sensor names, it tests whether a policy can
+generalise across sensor suites it was not trained on.
+
+\emph{Misalignment detection.} A lidar and camera that disagree by a degree or two put the lamp on empty water.
+lumen already carries one calibration bias, of the ROV's turbidity reading, as part of its belief; estimating
+lidar--camera misalignment online the same way, from the residual between lidar tracks and camera detections, tests
+whether the robot can notice its own miscalibration before it costs the picture.

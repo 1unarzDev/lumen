@@ -1,0 +1,11 @@
+domain,arm,planned,present,missing,nan_auc,nan_any,outside_plan
+asv,lumen,256,256,0,0,0,0
+asv,hernandez,256,256,0,0,0,0
+asv,stack,256,256,0,0,0,0
+asv,frontier,256,256,0,0,0,0
+asv,lawn,256,256,0,0,0,0
+rov,lumen,320,320,0,0,0,0
+rov,hernandez,320,320,0,0,0,0
+rov,stack,320,320,0,0,0,0
+rov,frontier,320,320,0,0,0,0
+rov,lawn,320,320,0,0,0,0

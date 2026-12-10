@@ -1,0 +1,60 @@
+\section{Introduction}\label{sec:intro}
+
+A small autonomous boat crosses a harbour at night to find the buoys, drifting debris and swimmers in it and to tell
+which is which. Its lidar picks out a floating object twenty metres away as a handful of points with no colour; its
+camera could tell a red buoy from a green one, but in the dark it names objects only within a few metres, where its
+lamp reaches. Below the surface the split is sharper: a remotely operated vehicle (ROV) searching turbid water for a
+lost object or a diver hears echoes on its sonar long before its camera, within a metre or two of its lamps, can say
+what they are. Fog, smoke and dust split a drone's sensors the same way, and in a team where only one robot carries a
+good camera and lamp, the split runs across robots. Nobody has mapped the site, nobody knows how many things are in it,
+and some of them drift or swim away. Whether the robots find and name what is there before time and battery run out
+depends less on any one sensor than on how the sensors, and the lights that serve them, are used together.
+
+Teams that field such robots answer with a script. RoboBoat and RobotX teams detect contacts with lidar and name them
+with a camera classifier that labels only nearby contacts~\cite{tdr_gatech2024,tdr_vanttec2024,ufmil}, so their search
+amounts to \emph{detect far, identify near}: the boat drives to a contact, turns the camera on it, the classifier names
+it, and the boat moves on. The script works when the identification range is
+generous and the course is known. In darkness, murk or fog that range shrinks to metres, contacts move while the
+robot is elsewhere, and the number of targets is unknown, so the script cannot tell which contact deserves the next
+close look, whether a contact seen once is still where it was, or when to stop identifying and search. Planners from
+the tracking literature reason about these trade-offs over a horizon~\cite{hernandez2023,bostromrost2021}, but they
+treat every sensor as a clear-air detector, with no lamp to aim or dim and no difference between detecting an object
+and knowing what it is. What is missing is a sensing meta-system that treats the sensors and lights on a robot, or across a team, as one
+system whose parts complement each other. The problem has two levels: arranging sensors and lights on each platform and
+across a team, and scheduling them at run time. This paper solves the second, which the first needs in its loop
+(Section~\ref{sec:ongoing}).
+
+lumen is such a meta-system, and its organising image is \emph{light as attention, lidar as memory}
+(Fig.~\ref{fig:teaser}). Each sensor enters only
+through a \emph{capability table}: what it can tell the robot here and now (the probability of detecting a target,
+of identifying its class, and how precisely it locates it) as a function of range, light and water or air clarity.
+The robot's belief holds tracks of what it has found and the undetected-target intensity $\lambda$, a minimal representation
+of how much is still unknown in each area: the expected number of targets that may still hide there. lumen chooses where to go, look and shine by predicting how each choice would
+raise the score it is evaluated on, \emph{anytime picture quality}: the time-average of class-aware Higher Order
+Tracking Accuracy (HOTA)~\cite{luiten2021}, a standard multi-object tracking score that rewards finding, locating and
+correctly naming each target (Section~\ref{sec:problem}). Neither half of that image is programmed: lidar and sonar become the
+robot's memory, holding tracks while the camera looks elsewhere, and the lit camera its attention, because that is what
+raises the score.
+
+On the surface, lumen ends a night mission with \nv{asv.lumen.correct-end} correctly named targets on average, against
+\nv{asv.stack.correct-end} for the field's detect-far, identify-near script, which it is never given, and
+\nv{asv.hernandez.correct-end} for a published search-and-track planner. It uses 45\,\% less energy than the script and
+builds a better picture than the published planner in \nv{asv.hernandez.auc.wins} randomly generated night harbours.
+Underwater it reaches the script's final picture \nv{rov.lumen-vs-stack.min-earlier} minutes sooner in a
+\nv{rov.lumen-vs-stack.mission-min}-minute mission and matches the published planner. Its margin comes from identification: lidar and sonar locate contacts far away but cannot name them, the
+camera names only what is near and lit, and lumen spends light and motion on the contacts whose class is still
+missing.
+
+This paper makes three contributions.
+\begin{itemize}
+\item lumen, a sensing meta-system for robots and teams with fixed, uneven sensors, in which every sensor enters through
+capability tables shared by the belief filter and the planner, the belief keeps $\lambda$ as its minimal map of missing
+information, and
+the objective is anytime picture quality itself, so light level, gaze, speed and ROV altitude are chosen without
+hand-set weights between finding, naming and saving energy (Section~\ref{sec:system}).
+\item Sensor and water models for a camera with lamps in water, lidar in clear air and fog, forward-looking sonar and a
+trained camera detector, each checked against public real data (Section~\ref{sec:models}).
+\item Evidence on an autonomous surface vessel (ASV) and an ROV against field practice and a published planner; an
+account of why lumen wins, by spending attention on identity (Sections~\ref{sec:experiments}--\ref{sec:pays}); and a closed-loop check of
+the lamp's task-level value on a rendered night course (Section~\ref{sec:enables}).
+\end{itemize}

@@ -1,0 +1,52 @@
+\section{Planner calibration}\label{app:calibration}
+
+A model-based planner needs its predicted effect of a macro-action on its belief to match what then happens. We
+measured that agreement directly:
+for every decision, the planner's predicted change in expected correct tracks, the filter's update at the pose the
+robot actually reached, and the realised change, split by sensor, range, class and action type. The realised
+detection rate matched the true detection probability in every bin, so the instrument is sound, and each mechanism of
+the scheduler in Section~\ref{sec:system} closes one gap it revealed.
+
+\emph{Executed gaze and motion.} The rollout uses the same gaze model as execution, so a fixed camera looks along the
+hull and a pan/tilt stays within its limits, and rollout positions follow the hull's turn-rate and acceleration limits
+from its current heading and speed. Close looks at unidentified tracks were over-credited when the hull yawed toward
+zig-zag waypoints of a grid path and left the camera off axis; the any-angle path following now shared by every method
+removed that gap. \emph{Prediction in the rollout.} The filter's predict step runs at every rollout point, so cleared
+cells of $\lambda$ refill as they will in the filter. \emph{Hold keeping.} A surface hold keeps its heading instead of
+yawing to a degenerate goal.
+
+\emph{Identity is not a deterministic gain, and holding its mean fixed is worse.} Without correction, every predicted
+look added its full expected information to a track's best class even when that class was wrong. Under the track's own
+belief the class posterior is a martingale, which suggests predicting an unchanged mean. That fails, because the scored
+quantity is the probability of the best class: for an uncertain track further reports either confirm it or hand it to
+the true class, so its expectation grows with information (a submartingale). Holding it fixed made the planner
+under-predict and value discovery at nothing. Weighting expected identity evidence by the probability that the best
+class is right, a first-order expectation over the track's class belief, is what lumen uses.
+
+\emph{Persistent occlusion and altitude.} Making the robot's model calibrated (learned line-of-sight hazard, learned
+density, honest turbidity) exposed planner optimism that a pessimistic model had hidden, most of it from repeated
+misses behind obstacles treated as independent; the blockage state of Section~\ref{sec:system} fixed it for every
+method. Scoring ROV altitude by detection area alone made lumen fly where
+its own tables gave the camera almost no identifying look in harbour water, so it never approached its contacts;
+cue-to-identify coverage fixed this. Other candidates, such as per-track identification poses and pass-by looks,
+did not improve lumen and were dropped. The planner still over-predicts the gain of the action it chooses, which points to sampled-observation
+rollouts as the next refinement.
+
+\emph{Misses behind blockage.} With blockage probability $b$ and detection probability $p_D$, a miss updates a track's
+existence probability as $r\leftarrow r(1-b)(1-p_D)/\big(1-r(1-b)p_D\big)$, so for $b\to1$ a miss leaves $r$ unchanged.
+
+\section{Protocol details}\label{app:protocol}
+
+This appendix collects the detail behind the setup of Section~\ref{sec:experiments}. A surface world holds \nv{asv.lumen.truth-end} targets on average by the end of a mission, mostly moored
+markers with static, drifting and self-propelled targets (swimmers who dive and resurface, a crossing vessel), and
+some appear during the mission; an underwater world holds \nv{rov.lumen.truth-end}, mostly static seabed objects
+with moored markers, divers and vehicles. Each world also draws its true sensor parameters from the uncertainty of the
+real-data fits that set the nominal values (camera resolution threshold $\times$[0.67, 1.5], recall ceiling
+$\times$[0.88, 1.12], contrast gate $\times$[0.80, 1.26], sonar clutter rate $\times$[0.3, 3]) and a per-mission
+calibration bias of the ROV's turbidity reading (lognormal, $\sigma_{\log}=0.25$). The robot plans with
+the nominal values. Its medium estimate is an exponential average of noisy local readings: for the ROV, the mean beam
+attenuation along the camera's view out to 5\,m times the calibration bias, standing in for an estimate from its own
+images; for the surface vessel, local fog visibility with noise. A report's class likelihood has its chance level at
+one over the size of the world's class set (seven shapes and seven colours).
+
+The 32 tuning worlds are disjoint from the evaluation worlds.

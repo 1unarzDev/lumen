@@ -1,0 +1,125 @@
+\section{Results}\label{sec:experiments}
+
+\subsection{Setup}
+The surface worlds are night harbours and lakes of $200\times200$\,m holding gate markers (the first gate 15\,m ahead
+of the start for every method), balls, dock signs, drifting debris, swimmers who dive and resurface, and a crossing
+vessel, under ambient light from an overcast moonless night to a lit harbour, fog from clear to dense with fog banks,
+rain, sea state 0--2, current and wind. The underwater worlds are turbid night harbours of $80\times80$\,m, 8--16\,m
+deep, holding moored markers, seabed cans, debris, divers and a vehicle, with green beam attenuation from 0.15 to
+2.19\,/m and plumes of sediment. Missions last 5\,min on the surface and 20\,min underwater. Each world draws its own
+target count, layout, medium and true sensor parameters (Appendix~\ref{app:protocol}).
+
+The ASV is a 1.34\,m catamaran with a 16-ring Velodyne lidar 1.0\,m above the water, a forward camera and one 1,500\,lm,
+15\,W lamp\footnote{The lamps modelled on both vehicles are Blue Robotics' Lumen. \emph{Lumen} is Latin for light
+and for an opening, and the SI unit of luminous flux.} on a servo pan/tilt ($\pm70^\circ$), with a 500\,Wh battery and
+consumer satellite positioning. The ROV is a BlueROV2 with an Oculus M750d forward-looking sonar, a low-light camera
+on a $\pm90^\circ$ tilt and two 1,500\,lm lamps 0.17\,m beside the camera, with a 266\,Wh battery and Doppler velocity
+log (DVL) navigation that drifts.
+
+All planner results (Table~\ref{tab:main}, Figs.~\ref{fig:headline}--\ref{fig:tracklife},
+Sections~\ref{sec:experiments}--\ref{sec:pays}) come from worlds and seeds generated after the method's final commit;
+the model checks of Section~\ref{sec:models} use public data, and the closed-loop check of Section~\ref{sec:enables}
+uses CRANE's own seeds. Every method runs on the same \nv{asv.nseeds} surface and \nv{rov.nseeds}
+underwater worlds, each with \nv{asv.nstreams} matched random streams (\nv{asv.npairs} and \nv{rov.npairs} paired runs
+per method), and every run completed. We report paired mean differences, positive when lumen is better, with 95\,\%
+bootstrap intervals over worlds (\nv{boot} resamples), and count the worlds on which lumen is ahead.
+
+The baselines share lumen's sensors, belief, reporting rule and autopilot and differ only in their decisions. The
+\emph{field-practice stack} is the RoboBoat and RobotX detect-far, identify-near script, modelled on team reports and
+software: take the nearest unidentified
+lidar or sonar contact within a look radius, approach to a stand-off with the camera on it, dwell, classify, give up
+after one try, and explore frontiers when no contact remains~\cite{tdr_gatech2024,tdr_vanttec2024,tdr_umich2024,ouxt2022};
+its knob grids come from the University of Florida's RobotX software~\cite{ufmil} and team reports. The
+\emph{published GOSPA planner} of Hernandez et al.~\cite{hernandez2023} uses lumen's own rollout and execution model
+with its published objective, expected mean-square GOSPA (class-blind), its lamp at a tuned fixed level, no energy
+price beyond the shared battery limit, and (underwater) a tuned fixed altitude. The difference between the two
+therefore isolates the objective together with light, energy and altitude decisions.
+\emph{Frontier} exploration~\cite{yamauchi1997} drives to the nearest map frontier and a \emph{lawnmower} flies a parallel-sweep
+survey~\cite{iamsar2019}, both with camera and lamp looking ahead along the track and the lamp at a tuned fixed level. Every method, lumen included, gets the same
+budget: its previous best configuration plus eight random ones from its own grid, on 32 separate tuning
+worlds, selected by $(\mathcal{A}+\mathcal{A}_E)/2$. Knobs: speed; a fixed lamp level for
+every baseline; stand-off, dwell, look radius, identification confidence and (ROV) identification altitude for the
+stack; lane spacing for the lawnmower; segment length, commitment and temperature for both planners; a fixed
+altitude for every ROV method but lumen. Edge optima were not extended.
+
+\subsection{lumen builds a better picture}
+
+\begin{figure*}[t]
+\centering
+\figbox{headline.pdf}{\textwidth}{52mm}
+\caption{lumen builds a better picture than field practice on the surface and underwater, beats the published planner on the
+surface and ties it underwater. (a) The rule ladder: mean anytime picture quality with 95\,\% intervals over
+\nv{asv.nseeds} surface and \nv{rov.nseeds} underwater worlds, rungs ordered by what each method adds (a fixed
+lawnmower survey, frontier exploration, the field-practice detect-far, identify-near stack, the published class-blind
+GOSPA planner of Hernandez et al., lumen). On the surface the class-blind planner falls below field practice
+(\nv{asv.step.stack-to-hernandez.auc.sdiff}); underwater lumen and the planner tie (bracket). Right: lumen's paired
+gain over the stack and over the planner, with its 95\,\% interval and the worlds won out of all worlds; the hollow dot
+is the tie, not significant (\nv{rov.hernandez.auc.sdiff} \nv{rov.hernandez.auc.ci}). (b) Picture quality (HOTA) against mission time, mean and
+95\,\% band. Underwater the arrow marks how much sooner lumen's mean picture reaches the quality the stack ends with
+(\nv{rov.lumen-vs-stack.min-earlier} min sooner in a \nv{rov.lumen-vs-stack.mission-min}-min dive); on the surface
+the stack's picture peaks early and fades while lumen's keeps rising, ending \nv{asv.stack.q-end.sdiff} higher.
+(c) Anytime picture quality against mission energy, means with 95\,\% intervals (most are smaller than the markers;
+grey triangles: frontier and lawnmower); the blue arrow runs from the stack to lumen. On the surface lumen uses less energy than the stack
+(\nv{asv.lumen.energy-wh.mean} against \nv{asv.stack.energy-wh.mean}\,Wh); underwater it uses more
+(\nv{rov.lumen.energy-wh.mean} against \nv{rov.stack.energy-wh.mean}\,Wh).}
+\label{fig:headline}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Mean scores per method. $\mathcal{A}$, $\mathcal{A}_E$: anytime picture quality over time and over energy~\eqref{eq:auc};
+ID-F1 over the mission; GOSPA (m, lower is better); E: energy used (Wh).}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}l ccccc ccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{ASV, night harbours} & \multicolumn{5}{c}{ROV, turbid harbours} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Method & $\mathcal{A}$ & $\mathcal{A}_E$ & ID-F1 & GOSPA & E & $\mathcal{A}$ & $\mathcal{A}_E$ & ID-F1 & GOSPA & E \\
+\midrule
+lumen & \nv{asv.lumen.auc.mean} & \nv{asv.lumen.auc-e.mean} & \nv{asv.lumen.IDF1.mean} & \nv{asv.lumen.GOSPA.mean} & \nv{asv.lumen.energy-wh.mean} & \nv{rov.lumen.auc.mean} & \nv{rov.lumen.auc-e.mean} & \nv{rov.lumen.IDF1.mean} & \nv{rov.lumen.GOSPA.mean} & \nv{rov.lumen.energy-wh.mean} \\
+Published GOSPA planner & \nv{asv.hernandez.auc.mean} & \nv{asv.hernandez.auc-e.mean} & \nv{asv.hernandez.IDF1.mean} & \nv{asv.hernandez.GOSPA.mean} & \nv{asv.hernandez.energy-wh.mean} & \nv{rov.hernandez.auc.mean} & \nv{rov.hernandez.auc-e.mean} & \nv{rov.hernandez.IDF1.mean} & \nv{rov.hernandez.GOSPA.mean} & \nv{rov.hernandez.energy-wh.mean} \\
+Field-practice stack & \nv{asv.stack.auc.mean} & \nv{asv.stack.auc-e.mean} & \nv{asv.stack.IDF1.mean} & \nv{asv.stack.GOSPA.mean} & \nv{asv.stack.energy-wh.mean} & \nv{rov.stack.auc.mean} & \nv{rov.stack.auc-e.mean} & \nv{rov.stack.IDF1.mean} & \nv{rov.stack.GOSPA.mean} & \nv{rov.stack.energy-wh.mean} \\
+Frontier & \nv{asv.frontier.auc.mean} & \nv{asv.frontier.auc-e.mean} & \nv{asv.frontier.IDF1.mean} & \nv{asv.frontier.GOSPA.mean} & \nv{asv.frontier.energy-wh.mean} & \nv{rov.frontier.auc.mean} & \nv{rov.frontier.auc-e.mean} & \nv{rov.frontier.IDF1.mean} & \nv{rov.frontier.GOSPA.mean} & \nv{rov.frontier.energy-wh.mean} \\
+Lawnmower & \nv{asv.lawn.auc.mean} & \nv{asv.lawn.auc-e.mean} & \nv{asv.lawn.IDF1.mean} & \nv{asv.lawn.GOSPA.mean} & \nv{asv.lawn.energy-wh.mean} & \nv{rov.lawn.auc.mean} & \nv{rov.lawn.auc-e.mean} & \nv{rov.lawn.IDF1.mean} & \nv{rov.lawn.GOSPA.mean} & \nv{rov.lawn.energy-wh.mean} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+Fig.~\ref{fig:headline} and Table~\ref{tab:main} give the results. Absolute anytime picture quality is low by design. Each site is larger than one mission can cover, and at night the camera
+identifies a small ball only within a few metres on either platform, so every method ends with part of the site unseen
+and builds most of its picture by approaching lidar or sonar contacts. The benchmark therefore does not saturate:
+methods differ in which contacts get a close look, and when.
+
+On the surface, lumen beats the
+field-practice stack by \nv{asv.stack.auc.sdiff} \nv{asv.stack.auc.ci} in anytime picture quality, ahead on
+\nv{asv.stack.auc.wins} worlds, although the stack follows the teams who race these courses. It is ahead on every picture metric as well (ID-F1 \nv{asv.stack.IDF1.sdiff} \nv{asv.stack.IDF1.ci},
+GOSPA \nv{asv.stack.GOSPA.sdiff}\,m lower) and uses 45\,\% less energy, \nv{asv.lumen.energy-wh.mean} against
+\nv{asv.stack.energy-wh.mean}\,Wh, so per unit of energy its margin grows to \nv{asv.stack.auc-e.sdiff}
+\nv{asv.stack.auc-e.ci} in $\mathcal{A}_E$ (Fig.~\ref{fig:headline}c). lumen beats the published GOSPA planner by
+\nv{asv.hernandez.auc.sdiff} \nv{asv.hernandez.auc.ci}, ahead on \nv{asv.hernandez.auc.wins} worlds. The stack's mean picture peaks early and fades while lumen's keeps
+rising, so lumen ends the mission \nv{asv.stack.q-end.sdiff} \nv{asv.stack.q-end.ci} higher, a level the stack's mean
+curve never reaches (Fig.~\ref{fig:headline}b).
+
+Underwater, lumen beats the stack by \nv{rov.stack.auc.sdiff} \nv{rov.stack.auc.ci}, ahead on \nv{rov.stack.auc.wins}
+worlds and on every picture metric (ID-F1 \nv{rov.stack.IDF1.sdiff} \nv{rov.stack.IDF1.ci}). Its mean picture
+reaches the stack's final quality \nv{rov.lumen-vs-stack.min-earlier} min sooner in a
+\nv{rov.lumen-vs-stack.mission-min}-min mission, and it ends with \nv{rov.lumen.correct-end} correctly named targets
+against the stack's \nv{rov.stack.correct-end}. It spends more energy to
+do so (\nv{rov.lumen.energy-wh.mean} against \nv{rov.stack.energy-wh.mean}\,Wh), so its margin per unit of energy is
+\nv{rov.stack.auc-e.sdiff} \nv{rov.stack.auc-e.ci}. lumen matches the published planner (\nv{rov.hernandez.auc.sdiff}
+\nv{rov.hernandez.auc.ci}), which keeps a small edge on its own class-blind GOSPA objective and on picture quality per
+unit of energy (\nv{rov.hernandez.auc-e.sdiff} \nv{rov.hernandez.auc-e.ci} in $\mathcal{A}_E$).
+
+The ladder in Fig.~\ref{fig:headline}(a) shows what each kind of reasoning contributes on the surface. Exploring the
+map instead of sweeping a fixed pattern adds nothing (\nv{asv.step.lawn-to-frontier.auc.sdiff}), because neither turns to
+name what it passes; scripting
+detect far, identify near on top of exploration adds \nv{asv.step.frontier-to-stack.auc.sdiff}. Planning over a horizon
+with the published class-blind objective then lowers it by \nv{asv.step.stack-to-hernandez.auc.sdiff}: a planner that
+counts and locates contacts without asking what they are falls below the field's script on a picture that scores
+names. The last rung, which changes the objective and the light, energy and altitude decisions on the same scheduler, adds
+\nv{asv.step.hernandez-to-lumen.auc.sdiff} and puts lumen above both. Underwater the published planner sits above the
+stack (\nv{rov.step.stack-to-hernandez.auc.sdiff}) and level with lumen.

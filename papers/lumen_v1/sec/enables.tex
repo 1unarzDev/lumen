@@ -1,0 +1,9 @@
+\section{The lamp in a closed loop}\label{sec:enables}
+
+The lamp's value holds up in a closed loop outside lumen's own simulator. A separate team ran lumen's fitted
+camera detection model inside CRANE, a rendered, physics-based simulator of the RoboBoat course, with the course's automatic referee, a competition team's autonomy stack and a Blue Robotics lamp, on
+\CraneSeeds{} night seeds in each of two scenes. Task success, judged by the course's automatic referee, followed the
+lamp: the boat passed the dark navigation channel in \CranePassMain{} lamp-on trials (full and half power), against \CranePassOff{} with the lamp
+off; the paired difference was \CraneDiffLo{} to \CraneDiffHi{} per scene and lamp power, no seed reversed, and half
+power passed as often as full. CRANE judged frames with a brightness-and-contrast test instead of a trained detector,
+so this check measures the direction and size of the lamp's value, not lumen's absolute scores.

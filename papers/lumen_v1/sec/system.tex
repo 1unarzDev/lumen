@@ -1,0 +1,117 @@
+\section{lumen}\label{sec:system}
+
+lumen turns the five difficulties above into one decision problem: every 4\,s, choose where each robot goes, where
+its camera points, how bright its lamp shines and, underwater, how high it flies, so that the expected picture quality
+over the coming minute, net of the energy it costs, is as high as possible. Fig.~\ref{fig:system} shows the loop.
+Three ingredients make this possible: capability tables of what each sensor can tell the robot, a belief of what is
+known and what is still missing, and an objective equal to the score in~\eqref{eq:auc}.
+
+\begin{figure*}[t]
+\centering
+\figbox{system.pdf}{\textwidth}{43mm}
+\caption{The same capability tables update lumen's belief and score its lookahead, so it cannot plan on looks it would
+not believe. Each sensor (lidar, camera, lamp, sonar, modem) enters as a table of what it can tell the robot here; the
+belief holds what is out there and what cannot yet be ruled out (occupancy, tracks, $\lambda$); the lookahead chooses
+where to go, look and shine next by the scored picture minus energy; the robot acts on heading, speed, gaze, lamp aim and
+power, altitude and messages, and its measurements flow back into the belief.}
+\label{fig:system}
+\end{figure*}
+
+\subsection{Capability tables: what each sensor can tell the robot here}
+Every sensor type implements one function from its specification, mount, lights, target and medium to four outputs:
+the probability $p_D$ of detecting the target, the probability $p_I$ of identifying its class, the measurement
+covariance $R$ and a class confusion model, with a clutter rate and the range out to which the sensor adds map
+evidence as side outputs. Distance enters each
+model physically, through pixels on target, lidar ring spacing, sonar beam footprint and two-way attenuation, and is
+never a cutoff. The planner reasons over these outputs alone, which is what lets one planner run a surface vessel
+with a lidar and an ROV with a sonar.
+
+The simulator evaluates the full models at every step with the true, spatially varying medium and each world's true
+sensor parameters. At each decision the robot builds its own table for each
+sensor (target shape $\times$ range $\times$ off-axis angle $\times$ lamp level) from the same functions, evaluated with
+its calibrated specification, its believed medium and its own mount geometry, and multiplies it by the probability of a clear line
+of sight that its occupancy map (Section~\ref{sec:belief}) predicts. The robot treats turbidity as uncertain (lognormal with $\sigma_{\log}=0.25$) and averages
+each optical capability over it by three-point Gauss--Hermite quadrature, so a single turbidity reading does not make
+the tables overconfident. The belief update and the planner read these same tables, so the planner
+cannot be more optimistic than the filter it plans for, and the robot carries a calibrated performance map instead of a
+radiative-transfer solver.
+
+\subsection{Belief: tracks, a map, and $\lambda$}\label{sec:belief}
+Each robot keeps an occupancy map built from lidar or sonar rays (and, weakly, from lit camera views), up to $N$ tracks
+of detected targets, an estimate of the medium, and a pose estimate whose covariance grows with navigation drift. A
+track carries an existence probability $r$, a Kalman state with class-dependent motion noise, and a class
+posterior~\cite{garciafernandez2018,williams2015mb}. These three answer the three questions different sensors answer
+well: is something there ($r$), what is it (the class posterior), and where exactly (the Kalman state). A lidar or sonar track keeps existing while the
+camera looks elsewhere.
+
+Targets not yet detected are held in the undetected-target intensity $\lambda(x)$ on a coarse grid; its integral over
+an area is the expected number of targets still hidden there. A look that does not detect anything lowers it,
+\begin{equation}
+\lambda(x)\leftarrow\big(1-p_D(x)\big)\,\lambda(x),
+\label{eq:lambda}
+\end{equation}
+so $\lambda$ drains fastest where the robot's sensors are most capable and stays high where they are weak, behind
+obstacles, beyond the lamp, or in fog. Between looks $\lambda$ spreads into neighbouring free and unknown cells and gains
+new targets at a birth rate, so an area searched a minute ago regains value as targets move and appear. How many
+targets the site holds is not fixed in advance: the scale of $\lambda$ is learned online from targets found per area
+searched, with a log-uniform prior on site density over $10^{-4}$--$10^{-2}$ targets/m$^2$. Occlusion persists, so repeated misses along a
+blocked line of sight are not independent: each track carries a blockage probability $b$ that rises with each miss and
+relaxes as the robot moves sideways, and a miss counts only in proportion to the chance that the line of sight was clear
+(Appendix~\ref{app:calibration}), so a miss along a probably blocked line of sight barely lowers $r$. Without it, the filter deleted real tracks behind piers.
+
+\subsection{Objective: the score itself}
+The planner maximises its own estimate of the scored metric over a lookahead horizon $T_h$, net of energy,
+\begin{equation}
+\begin{gathered}
+J=\mathbb{E}\Big[\int_t^{t+T_h}\!\hat Q(\tau)\,d\tau\Big]-\pi_E\,E,\\
+\hat Q=\frac{\sum_i \rho_i r_i q_i}{\sum_i \rho_i r_i+\int\!\lambda\,dx+\hat n_{\mathrm{FP}}},
+\end{gathered}
+\label{eq:objective}
+\end{equation}
+where $q_i$ is the probability that track $i$ has the correct class and lies within the similarity scale $d_0$,
+$\rho_i$ a smooth indicator that the track is reported, $\int\lambda$ the expected number of undiscovered targets and
+$\hat n_{\mathrm{FP}}$ the expected number of false reports. $\hat Q$ is the belief's estimate of the class-aware HOTA
+of the current picture, so maximising its integral is maximising the expected anytime picture quality, with no
+hand-set weights. The energy price $\pi_E$ is set so that a watt-hour costs what it costs on the energy axis of
+\eqref{eq:auc}: spending $\Delta E$ now lowers $\mathcal{A}_E$ by about $\Delta E/(2E_B)$ of the current picture
+$\hat Q_0$, giving $\pi_E=T\hat Q_0/(2E_B\,t)$ at mission time $t$. At equal predicted gain, the dimmer lamp or the
+slower speed wins.
+
+Light as attention and lidar as memory follow from~\eqref{eq:objective}. A look can raise $\hat Q$ in three ways. It
+can move expected targets from $\int\lambda$ into tracks, which lidar and sonar do cheaply and far away. It can raise a
+track's $q_i$, which only a lit camera can do, at a few metres. And it can keep $r_i$ high for tracks the robot has
+already found, which lidar does without being pointed, every time a ring sweeps past. The camera and lamp are scarce,
+so the objective sends them where $q_i$ is low or $\lambda$ is high within their short reach: attention. Lidar and
+sonar hold every track in the meantime: memory. When a contact is already identified, a further lamp look adds
+nothing to $q_i$ and costs energy, so the planner looks away.
+
+\subsection{Scheduler}
+At each decision every robot proposes candidate sequences of macro-actions from its belief: go to a map frontier, go to a
+peak of $\lambda$, approach a track to its viewing range, or hold and scan. Each macro-action carries a gaze target, a
+lamp level (0, 0.25, 0.5 or 1 of full power), a speed and, on the ROV, an altitude. Two-segment sequences are rolled
+forward through expected belief updates, using the filter's own models without sampling observations,
+and scored by $J$; the first macro-action of the best sequence executes. Each segment is evaluated at a few points
+along the predicted path, and each point stands for all the sensor looks in its share of the segment, so with $m$
+looks the detection probability is $1-(1-p_D)^m$, not $p_D$. The rollout respects the hull's kinematics and the camera's executed pointing,
+and credits identity evidence in proportion to the probability that a track's best class is right
+(Appendix~\ref{app:calibration}).
+
+Light, gaze and altitude are decisions evaluated through the same tables. Underwater the camera wants the ROV low and the forward sonar a
+grazing height. lumen builds its tables at four altitudes (1.0, 1.75, 2.5 and 3.5\,m) at every decision and keeps the one
+with the largest \emph{cue-to-identify coverage}: the seabed area in which any sensor detects, weighted by the best
+identifying look the camera has at that altitude. Every method, lumen and baselines alike, drives through one
+autopilot that follows an any-angle path over a cost grid built from the believed map (believed obstacles impassable,
+a costly 2\,m band around them, unknown space passable), as field vehicles run mission planners on top of a path
+planner.
+
+\subsection{Teams}
+A team is a roster of robots with fixed, uneven hardware, for example one ROV with a camera and lamps and several with
+sonar alone. Each robot keeps its own belief and a model of each teammate (last heard position and intent). Messages
+carry a status header, up to eight track entries and, for joint planning, a coarse summary of $\lambda$, never images, and pass
+through a channel model with the bitrate, range, latency and loss of a real acoustic modem:
+a Water Linked M64 (64\,bps, 200\,m)~\cite{waterlinked_m64} or an EvoLogics S2C R (13.9\,kbps, 2\,km)~\cite{evologics_s2cr}. Received tracks are fused by the
+Poisson multi-Bernoulli rule: an entry joins the existing track it most likely belongs to if that beats the
+undetected-target density, otherwise it starts a new track, with positions combined by covariance
+intersection~\cite{julier1997ci} and class and existence by its generalised form~\cite{mahler2000gci}. In joint
+planning, each robot picks its best plan given the plans its teammates last announced over the same lossy channel, so a sonar robot's contact
+becomes a cue that sends the camera robot to look.

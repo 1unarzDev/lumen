@@ -1,0 +1,1487 @@
+{
+ "inputs": {
+  "results": "results",
+  "main": "paper_{d}_*_k*_{d}.csv",
+  "stress": "stress_paper_{d}.csv",
+  "teams": "team_paper*.csv"
+ },
+ "main": {
+  "asv": {},
+  "rov": {}
+ },
+ "curves": {
+  "asv": {},
+  "rov": {}
+ },
+ "stress": {
+  "asv": [],
+  "rov": []
+ },
+ "teams": [],
+ "macros": {
+  "AsvDiffFront": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontAUCECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontAUCESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontAUCIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontAUCIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontHOTACI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontHOTASig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontMapCovCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontMapCovSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffFrontSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHern": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernAUCECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernAUCESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernAUCIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernAUCIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernHOTACI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernHOTASig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernMapCovCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernMapCovSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffHernSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawn": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnAUCECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnAUCESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnAUCIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnAUCIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnHOTACI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnHOTASig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnMapCovCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnMapCovSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffLawnSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStack": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackAUCECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackAUCESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackAUCIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackAUCIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackHOTACI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackHOTASig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackMapCovCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackMapCovSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvDiffStackSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvFracDrift": {
+   "value": "14",
+   "source": "ASV % drifting"
+  },
+  "AsvFracLate": {
+   "value": "11",
+   "source": "ASV % born during the mission"
+  },
+  "AsvFracMoored": {
+   "value": "62",
+   "source": "ASV % moored"
+  },
+  "AsvFracStatic": {
+   "value": "14",
+   "source": "ASV % static"
+  },
+  "AsvFracSwim": {
+   "value": "11",
+   "source": "ASV % self-propelled (people, vessel)"
+  },
+  "AsvFrontAUC": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvFrontAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvFrontAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvFrontE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvFrontHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvFrontIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvFrontMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvFrontMapF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvHernAUC": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvHernAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvHernAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvHernE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvHernHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvHernIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvHernMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvHernMapF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLawnAUC": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLawnAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLawnAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLawnE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLawnHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLawnIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLawnMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLawnMapF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLumenAUC": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLumenAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLumenAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLumenE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLumenHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLumenIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLumenMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvLumenMapF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvMissionS": {
+   "value": "300",
+   "source": "tools/final/run_jobs.sh"
+  },
+  "AsvNPairs": {
+   "value": null,
+   "source": "pairs (seed x stream) common to lumen and each baseline; min over baselines"
+  },
+  "AsvNSeeds": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvNStreams": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvSeedRange": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvStackAUC": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvStackAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvStackAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvStackE": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvStackHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvStackIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvStackMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvStackMapF": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvTgtPerWorld": {
+   "value": "18.1",
+   "source": "gen.make_world seeds 5000-5063, ASV mean targets per world"
+  },
+  "AsvWinsFront": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvWinsHern": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvWinsLawn": {
+   "value": null,
+   "source": "missing"
+  },
+  "AsvWinsStack": {
+   "value": null,
+   "source": "missing"
+  },
+  "CraneDiffHi": {
+   "value": "+0.93",
+   "source": "NOTES.md"
+  },
+  "CraneDiffLo": {
+   "value": "+0.71",
+   "source": "NOTES.md: paired on-off at ratio 1.5, per scene"
+  },
+  "CraneFirstID": {
+   "value": "3.0",
+   "source": "NOTES.md: night first-ID ~3.0 m"
+  },
+  "CraneJudged": {
+   "value": "87\\,\\%",
+   "source": "NOTES.md: gate judged a median 87 % of due frames"
+  },
+  "CranePassDefault": {
+   "value": "52/56",
+   "source": "NOTES.md: CRANE default detection law, lamp on"
+  },
+  "CranePassMain": {
+   "value": "46/56",
+   "source": "NOTES.md: ratio 1.5 lamp-on nav PASS"
+  },
+  "CranePassOff": {
+   "value": "0/56",
+   "source": "NOTES.md: lamp off"
+  },
+  "CranePassPess": {
+   "value": "29/56",
+   "source": "NOTES.md: ratio 4 lamp-on"
+  },
+  "CraneSeeds": {
+   "value": "14",
+   "source": "NOTES.md: night seeds 0-13 per scene"
+  },
+  "CraneTrials": {
+   "value": "56",
+   "source": "NOTES.md: 14 seeds x 2 scenes x 2 lamp levels"
+  },
+  "CurvesEnergyNote": {
+   "value": "\\PH{energy-axis curves need results/tr traces}",
+   "source": "curves"
+  },
+  "DevAltDev": {
+   "value": "$+0.008$ [$+0.002$, $+0.015$]",
+   "source": "LOG 03:43Z: alt_mode 2 dev 0-31 x 2"
+  },
+  "DevAltLookHarbour": {
+   "value": "0.03",
+   "source": "LOG 03:43Z: best look above chance at c 2.19, 1.75 m"
+  },
+  "DevAltLookLow": {
+   "value": "0.56",
+   "source": "LOG 03:43Z: at 1.0 m"
+  },
+  "DevAltOneTracked": {
+   "value": "$-0.58$ [$-0.95$, $-0.22$]",
+   "source": "LOG 02:15Z: alt_mode 1 ROV targets tracked"
+  },
+  "DevAltStress": {
+   "value": "$+0.019$ [$+0.011$, $+0.028$]",
+   "source": "LOG 03:43Z: alt_mode 2 stress 64 pairs"
+  },
+  "DevBeamAfter": {
+   "value": "2.2",
+   "source": "LOG 02:16Z"
+  },
+  "DevBeamAuc": {
+   "value": "+0.002",
+   "source": "LOG 02:16Z: roll_beam ROV auc neutral"
+  },
+  "DevBeamBefore": {
+   "value": "6",
+   "source": "LOG 02:16Z: roll_beam ROV dQ calibration 6x -> 2.2x"
+  },
+  "DevCamCountPlan": {
+   "value": "0.62",
+   "source": "LOG 03:01Z: camera counts planned (average)"
+  },
+  "DevCamCountReal": {
+   "value": "0.63",
+   "source": "LOG 03:01Z: realised"
+  },
+  "DevChanceNew": {
+   "value": "7",
+   "source": "LOG 01:10Z: = the world class set"
+  },
+  "DevChanceOld": {
+   "value": "4",
+   "source": "LOG 01:10Z: camera n_shape before the fix"
+  },
+  "DevCloseCredPlan": {
+   "value": "3.89",
+   "source": "LOG 03:01Z qdec4c: rollout credits on focused close looks"
+  },
+  "DevCloseCredReal": {
+   "value": "1.81",
+   "source": "LOG 03:01Z qdec4c: realised along executed path"
+  },
+  "DevColPlan": {
+   "value": "+4.57",
+   "source": "LOG 23:00Z: colour log-odds planned"
+  },
+  "DevColReal": {
+   "value": "+1.54",
+   "source": "LOG 23:00Z: realised"
+  },
+  "DevFirstRepConf": {
+   "value": "0.43",
+   "source": "LOG 01:29Z: believed p_shape at first report (~35 m)"
+  },
+  "DevFirstRepTrue": {
+   "value": "0.42",
+   "source": "LOG 01:29Z: truth"
+  },
+  "DevFirstRepWrong": {
+   "value": "61\\,\\%",
+   "source": "LOG 00:27Z: wrong-classed at first report"
+  },
+  "DevFlagsAsv": {
+   "value": "$+0.007$ [$+0.000$, $+0.015$]",
+   "source": "LOG 01:11Z: X11 vs flags off, ASV auc"
+  },
+  "DevHoldFrac": {
+   "value": "a third",
+   "source": "LOG 01:52Z qdec2: a third of decisions were holds that realised ~0"
+  },
+  "DevHoldPlanRov": {
+   "value": "0.040",
+   "source": "LOG 01:52Z qdec2: ROV chosen-action dTP planned"
+  },
+  "DevHoldRealRov": {
+   "value": "0.0055",
+   "source": "LOG 01:52Z qdec2: realised"
+  },
+  "DevInFovExec": {
+   "value": "0.69",
+   "source": "LOG 03:28Z"
+  },
+  "DevInFovPlan": {
+   "value": "0.95",
+   "source": "LOG 03:28Z"
+  },
+  "DevLatDiff": {
+   "value": "$-5.6$ [$-8.9$, $-2.5$]",
+   "source": "LOG 02:15Z"
+  },
+  "DevLatLumen": {
+   "value": "24.0",
+   "source": "LOG 02:15Z: ASV detect->ID latency lumen (s)"
+  },
+  "DevLatStack": {
+   "value": "29.6",
+   "source": "LOG 02:15Z: stack (s)"
+  },
+  "DevLosHern": {
+   "value": "$-0.016$ [$-0.027$, $-0.007$]",
+   "source": "LOG 01:29Z: ASV los isolation, hernandez auc"
+  },
+  "DevLosmixHern": {
+   "value": "$+0.009$ [$+0.001$, $+0.018$]",
+   "source": "LOG 02:49Z: losmix filter, ASV hernandez auc"
+  },
+  "DevLosmixIdf": {
+   "value": "$+0.041$ [$+0.020$, $+0.062$]",
+   "source": "LOG 02:49Z: losmix filter, ASV lumen IDF1"
+  },
+  "DevMartAsv": {
+   "value": "$-0.028$ [$-0.045$, $-0.011$]",
+   "source": "LOG 02:25Z: FM2 roll_mart vs F, ASV auc"
+  },
+  "DevMartIdf": {
+   "value": "$-0.088$",
+   "source": "LOG 02:25Z: ASV IDF1"
+  },
+  "DevMartRov": {
+   "value": "$-0.028$ [$-0.045$, $-0.012$]",
+   "source": "LOG 02:25Z: ROV auc"
+  },
+  "DevMartUnder": {
+   "value": "2.5",
+   "source": "LOG 02:16Z: roll_mart v1 flipped to 2.5x under-prediction"
+  },
+  "DevOffAxisExec": {
+   "value": "25.7",
+   "source": "LOG 03:28Z qdec5: executed (deg)"
+  },
+  "DevOffAxisPlan": {
+   "value": "10.7",
+   "source": "LOG 03:28Z qdec5: camera off-axis planned (deg)"
+  },
+  "DevOverAsv": {
+   "value": "4",
+   "source": "LOG 01:11Z: planner over-predicts its chosen action's gain 4x (ASV)"
+  },
+  "DevOverRov": {
+   "value": "8",
+   "source": "LOG 01:11Z: 8x (ROV)"
+  },
+  "DevShapePlan": {
+   "value": "+1.11",
+   "source": "LOG 23:00Z: shape log-odds planned"
+  },
+  "DevShapeReal": {
+   "value": "+0.59",
+   "source": "LOG 23:00Z: realised"
+  },
+  "DevStandoffFrac": {
+   "value": "63\\,\\%",
+   "source": "LOG 23:00Z: 63 % of ASV goals are track standoffs"
+  },
+  "DevTrkDetOver": {
+   "value": "2.6",
+   "source": "LOG 01:51Z: track detections planned 2.6x realised"
+  },
+  "DevViewCands": {
+   "value": "$-0.013$ [$-0.019$, $-0.006$]",
+   "source": "LOG 02:15Z: view_cands ASV auc vs base"
+  },
+  "DevYawGap": {
+   "value": "19.4",
+   "source": "LOG 03:28Z: mean yaw gap (deg)"
+  },
+  "EBudgetAsv": {
+   "value": "20",
+   "source": "lumen/run/batch.py E_BUDGET"
+  },
+  "EBudgetRov": {
+   "value": "30",
+   "source": "lumen/run/batch.py E_BUDGET"
+  },
+  "GHPoints": {
+   "value": "3",
+   "source": "LOG 00:22Z: 3-point Gauss-Hermite over c"
+  },
+  "GateAheadM": {
+   "value": "15",
+   "source": "lumen/world/gen.py make_asv: first gate 15 m ahead of home"
+  },
+  "IdfChecks": {
+   "value": "20",
+   "source": "make_results.py N_IDF_CHECK"
+  },
+  "MedBiasSig": {
+   "value": "0.25",
+   "source": "LOG 00:22Z: world med_bias sigma_log, ASSUMED, swept 0-0.5"
+  },
+  "MedBiasSweep": {
+   "value": "0--0.5",
+   "source": "LOG 00:22Z"
+  },
+  "MedSig": {
+   "value": "0.25",
+   "source": "LOG 2026-12-07 00:22Z (c6eb523): believed c530 lognormal sigma_log, ASSUMED"
+  },
+  "MethodTag": {
+   "value": null,
+   "source": "--method_tag"
+  },
+  "PaperSeeds": {
+   "value": null,
+   "source": "AsvSeedRange == RovSeedRange"
+  },
+  "RovDiffFront": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontAUCECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontAUCESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontAUCIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontAUCIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontHOTACI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontHOTASig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontMapCovCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontMapCovSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffFrontSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHern": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernAUCECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernAUCESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernAUCIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernAUCIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernHOTACI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernHOTASig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernMapCovCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernMapCovSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffHernSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawn": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnAUCECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnAUCESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnAUCIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnAUCIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnHOTACI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnHOTASig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnMapCovCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnMapCovSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffLawnSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStack": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackAUCECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackAUCESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackAUCIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackAUCIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackECI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackESig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackHOTACI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackHOTASig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackIDFCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackIDFSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackMapCovCI": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackMapCovSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovDiffStackSig": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovFracLate": {
+   "value": "5",
+   "source": "ROV % born during the mission"
+  },
+  "RovFracMoored": {
+   "value": "31",
+   "source": "ROV % moored"
+  },
+  "RovFracStatic": {
+   "value": "57",
+   "source": "ROV % static"
+  },
+  "RovFracSwim": {
+   "value": "13",
+   "source": "ROV % self-propelled (divers, vehicle)"
+  },
+  "RovFrontAUC": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovFrontAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovFrontAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovFrontE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovFrontHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovFrontIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovFrontMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovFrontMapF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovHernAUC": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovHernAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovHernAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovHernE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovHernHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovHernIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovHernMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovHernMapF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLawnAUC": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLawnAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLawnAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLawnE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLawnHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLawnIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLawnMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLawnMapF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLumenAUC": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLumenAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLumenAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLumenE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLumenHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLumenIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLumenMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovLumenMapF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovMissionS": {
+   "value": "1200",
+   "source": "tools/final/run_jobs.sh"
+  },
+  "RovNPairs": {
+   "value": null,
+   "source": "pairs (seed x stream) common to lumen and each baseline; min over baselines"
+  },
+  "RovNSeeds": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovNStreams": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovSeedRange": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovStackAUC": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovStackAUCE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovStackAUCIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovStackE": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovStackHOTA": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovStackIDF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovStackMapCov": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovStackMapF": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovTgtPerWorld": {
+   "value": "11.0",
+   "source": "gen.make_world seeds 5000-5063, ROV"
+  },
+  "RovWinsFront": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovWinsHern": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovWinsLawn": {
+   "value": null,
+   "source": "missing"
+  },
+  "RovWinsStack": {
+   "value": null,
+   "source": "missing"
+  },
+  "RviewM": {
+   "value": "5",
+   "source": "lumen/sense/measure.py R_VIEW (ASSUMED, swept 2-8)"
+  },
+  "StressLossBest": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressLossFront": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressLossHern": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressLossLawn": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressLossStack": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressNFam": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressNFamAsv": {
+   "value": "9",
+   "source": "lumen/run/stress.py"
+  },
+  "StressNFamRov": {
+   "value": "8",
+   "source": "lumen/run/stress.py"
+  },
+  "StressNFamTotal": {
+   "value": "17",
+   "source": "lumen/run/stress.py (9 ASV, 8 ROV)"
+  },
+  "StressNSeeds": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressSeeds": {
+   "value": "6000--6063",
+   "source": "SYSTEM.md \u00a74 final runs"
+  },
+  "StressWinsBest": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressWinsFront": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressWinsHern": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressWinsLawn": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "StressWinsStack": {
+   "value": null,
+   "source": "stress tables"
+  },
+  "TeamNSeeds": {
+   "value": null,
+   "source": "teams missing"
+  },
+  "TeamSeeds": {
+   "value": "7000--7031",
+   "source": "SYSTEM.md \u00a74 final runs (teams)"
+  },
+  "TuneConfigs": {
+   "value": "8",
+   "source": "tools/final/run_jobs.sh / tune.py: default + 8 random configurations"
+  },
+  "TuneNSeeds": {
+   "value": "32",
+   "source": "tools/final/run_jobs.sh"
+  },
+  "TuneSeeds": {
+   "value": "100--131",
+   "source": "tools/final/run_jobs.sh --seeds 100:132"
+  },
+  "WorldTag": {
+   "value": "\\texttt{paper-world-v1}",
+   "source": "SYSTEM.md \u00a74, git tag 8fb822d"
+  }
+ }
+}

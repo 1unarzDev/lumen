@@ -1,0 +1,85 @@
+\section{Physics checked against real data}\label{sec:models}
+
+A planner that spends light by predicted value needs sensor models that predict well, so every model was compared
+with public measurements at matched geometry (Table~\ref{tab:checks}; four checks in Fig.~\ref{fig:ranges}b--e).
+Constants the data could not pin down are drawn per world from their fit uncertainty (Appendix~\ref{app:protocol})
+or listed with a sweep range in the supplementary table of sources; those sweeps are not part of this paper's results.
+
+\begin{table*}[t]
+\centering
+\caption{The sensor models against public real data at matched geometry. ``Before'' is the model as first built,
+``after'' the model following the change the data motivated; one value means no change was needed. $a$: altitude; $c_G$:
+green beam attenuation; $K_G$: fall-off of a lamp-lit extended surface; $\nu$: K-distribution shape; CFAR: constant
+false-alarm rate at false-alarm probability $P_{fa}$.}
+\label{tab:checks}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+Model & Data & Quantity & Measured & Model (before $\rightarrow$ after) \\
+\midrule
+Camera + lamps & IMOS \emph{Sirius} AUV, 826 sand frames & strobe fall-off, ends/centre at 3.0\,m & $-0.075$ & $-0.078$ \\
+in water & (Batemans Bay, 1.4--3.5\,m altitude) & texture contrast slope $d\ln C/da$ (green) & $-0.59\pm0.04$\,/m & $-0.26$ to $-0.94$; match at $c_G$ 0.4--0.6\,/m \\
+ & & extended-surface fall-off $K_G$ & 0.25\,/m & 0.01--0.07 $\rightarrow$ albedo refitted \\
+ & & colour slope $d\ln(R/G)/da$ & $-0.52$\,/m & $-0.19 \rightarrow -0.28$ to $-0.37$ \\
+\midrule
+Forward-looking & UATD, 9{,}200 Gemini frames & clutter K-distribution shape $\nu$ & 4.3 / 4.0 & Rayleigh $\rightarrow$ K, $\nu=4$ \\
+sonar & & CFAR threshold at $P_{fa}=10^{-5}$ & 17.5 / 20.9\,dB & 10.6\,dB $\rightarrow$ within 0.5\,dB \\
+ & & ball peak signal-to-background, 2.8--6.7\,m & 19--32\,dB & rms error 2.2 / 2.1\,dB \\
+\midrule
+Lidar, & SeePerSea floats (0.2--0.25\,m) & median points at 0--10 / 10--15 / 15--20\,m & 10 / 4 / 2 & 9.9 / 3.7--6.2 / 1.4 \\
+clear air & LIBRE A0 boards, VLP-16 & points at 5 / 10 / 35 / 65\,m & 971 / 238 / 18 / 5.1 & 1005 / 217 / 18 / 7.4 \\
+ & Pohang inertial unit & roll / pitch std at sea & 1.1--1.3$^\circ$ & 2.5 / 1.5$^\circ$ $\rightarrow$ 1.2 / 0.8$^\circ$ \\
+\midrule
+Lidar, & DENSE chamber, HDL-64 & target survival 6--12\,m at visibility 20 / 50 / 100\,m & .02--.03 / .44--.48 / .73--.85 & 1.0 / 1.0 / 1.0 $\rightarrow$ .03 / .46 / .79 \\
+fog & & false clusters ($\geq$3 points, 3--6\,m) & 0.6--1.3 & disc rule $\rightarrow$ 1.0 (percolation) \\
+ & Bijelic et al.~\cite{bijelic2018}, HDL-64 & max range at visibility 15 / 25 / 34 / 44\,m & 8.6 / 16.8 / 21.6 / 24.1 & 12.4 / 17.5 / 21.4 / 25.4 \\
+ & SeeingThroughFog field & pedestrian points, clear, 10--20\,m & 59 & 148 $\rightarrow$ 52 \\
+\midrule
+Camera & Pohang + PoLaRIS, held out & ship recall day / twilight / night & .82 / .56 / .50 & .95 / .92 / .82 $\rightarrow$ .82 / .56 / .45--.49 \\
+detection & (YOLO11s fine-tuned) & day buoy recall & 0.37 & 0.95 $\rightarrow$ 0.37--0.47 \\
+Thermal & Pohang radiometric thermal & target-scale background std & 0.24--0.73\,K & sensor noise 0.05\,K $\rightarrow$ clutter-limited \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+The camera, lamp and water model is a single-scattering image-formation model of the Jaffe form~\cite{jaffe1990}, per
+colour band, with exposure physics (full well, bit depth, auto-exposure, saturation, motion blur). Exposure matters
+because with a linear signal-to-noise model more light never hurts, which contradicts tank
+measurements~\cite{sorensen2023}; with it, dimming the lamp is a real decision. Water optics follow Petzold's clear,
+coastal and harbour types~\cite{petzold1972,mobley1994} with Jerlov spectral shapes~\cite{solonenko2015}. Against
+2,094 strobe-lit frames from the \emph{Sirius} autonomous underwater vehicle (AUV) of Australia's Integrated Marine
+Observing System~\cite{williams2012,bryson2016}, strobe pattern, colour slopes and texture contrast agree for green
+attenuation of 0.4--0.6\,/m, consistent with the vehicle's own backscatter sensor. The seabed darkened with range
+several times faster than modelled, so seabed albedo is now fitted against attenuation over all eight Petzold
+stations, and the red band moved to 630\,nm.
+
+The camera's detection model comes from a trained detector, not from human-observer criteria. Human observers
+detect a target once about one resolution cycle (a light--dark pixel pair) spans it~\cite{johnson_criteria};
+automated detectors need far more cycles. A YOLO11s
+detector~\cite{ultralytics} fine-tuned on PoLaRIS labels~\cite{choi2024polaris} and scored on held-out Pohang Canal
+frames~\cite{chung2023pohang} fixes a detection probability that depends on the cycles on
+target and on ambient light. It cut the surface vessel's night detection range for a 0.45\,m ball from 65\,m to
+21\,m at the time of the fit (10\,m with the lamp in the final tables, which add motion blur), the largest single
+correction in the study. The detector's class call was right 93--100\,\% at detection size,
+and RobotX practice trusts camera labels to tens of metres by day~\cite{ufmil}, so
+identification needs 1.5 times the detection cycles. The same check on a thermal camera, which
+neither vehicle here carries but search drones do (Section~\ref{sec:ongoing}), finds background variation at target
+scale 5--15 times the sensor noise, so thermal detection of small objects is limited by clutter, not by the sensor.
+
+The forward-looking sonar model uses the active sonar equation with Francois--Garrison absorption~\cite{francois1982},
+bottom reverberation and constant-false-alarm-rate detection. On 9,200 UATD frames~\cite{xie2022uatd}, clutter follows
+a K distribution with a heavy discrete tail; a Rayleigh model under-predicts false alarms by orders of magnitude.
+Echoes are twice the specified beamwidth and echo differences between classes are small, so in lumen the sonar
+locates but does not identify.
+
+The lidar model counts which rings hit a target from ring elevations, mount height and the boat's roll and pitch, then
+applies azimuth sampling, a lidar equation with two-way attenuation and a minimum cluster size. Ring counting
+reproduces point counts on SeePerSea floats~\cite{jeong2025seepersea} and on benchmark boards~\cite{carballo2020}, and it showed
+that the common ten-point cluster threshold detects small floats only inside about 10\,m. Fog-chamber papers quote visibility as meteorological optical range, $3.0/\beta$ for fog extinction
+coefficient $\beta$, whereas our worlds use
+Koschmieder's $3.912/\beta$~\cite{koschmieder1924}; target points in fog-chamber frames~\cite{gruber2019} survive fog roughly
+uniformly in range, which the lidar equation cannot produce, so an empirical survival factor was added; and real fog
+returns form one connected blob, which two-dimensional continuum percolation~\cite{mertens2012}, in which overlapping
+returns merge into one cluster, reproduces where a cluster-per-disc rule predicted dozens of false clusters.

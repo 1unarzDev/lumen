@@ -1,0 +1,18 @@
+% numdefs.tex -- hand-written. \nv{<key>} prints the generated number \nv@<key> (numbers.tex, made by
+% scripts/make_numbers.py; keys listed in data/KEYS.md), or a red [key] placeholder plus a log warning if undefined.
+% Keys contain only letters, digits, dots and hyphens. Input this file, then numbers.tex (either order works).
+\RequirePackage{xcolor}
+\makeatletter
+% Draft switch: until the final snapshot, every value prints red (dev/dry-run numbers are never black).
+% numbers.tex generated from a final snapshot sets \nvfinaltrue.
+\newif\ifnvfinal \nvfinalfalse
+\DeclareRobustCommand{\nv}[1]{%
+  \ifcsname nv@#1\endcsname
+    \ifnvfinal\csname nv@#1\endcsname\else\textcolor{red}{\csname nv@#1\endcsname}\fi
+  \else
+    \GenericWarning{}{LaTeX Warning: number key `\detokenize{#1}' undefined (numbers.tex)}%
+    \textcolor{red}{[\detokenize{#1}]}%
+  \fi}
+% \nvif{<key>}{<if defined>}{<if not>}
+\newcommand{\nvif}[3]{\ifcsname nv@#1\endcsname#2\else#3\fi}
+\makeatother

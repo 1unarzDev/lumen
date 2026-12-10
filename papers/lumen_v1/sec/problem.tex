@@ -1,0 +1,59 @@
+\section{The problem: finding and naming in the dark}\label{sec:problem}
+
+A robot's task here is to build, as early as possible, a correct picture of an unknown site: which objects are in it,
+where they are and what each one is. Five properties of the world make this hard, and none of them is assumed away.
+
+\begin{figure*}[t]
+\centering
+\figbox{ranges.pdf}{\textwidth}{48mm}
+\caption{Each sensor locates far and names near, and the gap widens in darkness, fog and murk. (a) Range at which each
+sensor detects (light) and identifies (dark) a target with probability 0.5, from lumen's capability tables, for the
+surface vessel at night and in 50\,m fog and for the ROV across water turbidity. (b)--(e) The models behind those ranges
+against public real data: lamp-lit seabed fall-off on frames from an Integrated Marine Observing System underwater vehicle, sonar detection
+against range on UATD, lidar range in fog against visibility, and night detection by a trained camera detector on
+held-out Pohang Canal frames. Lines: models; points: measurements.}
+\label{fig:ranges}
+\end{figure*}
+
+\emph{Distance separates detecting from identifying} (Fig.~\ref{fig:ranges}a). A small object far away covers too few pixels to be recognised
+and returns too few lidar points to be told apart from clutter. Fitted to a trained detector on real harbour footage
+(Section~\ref{sec:models}), the surface vessel's camera, with its lamp, detects a 0.45\,m ball at night out to about 10\,m and
+identifies it within about 5\,m. A lidar sees the same ball at about 20\,m as a few points without colour, and a forward-looking sonar
+locates objects through turbid water but cannot tell their classes apart. Some sensors say \emph{that} something is
+there, others \emph{what} it is, and the ranges at which they can do so differ several-fold.
+
+\emph{Darkness makes light a decision.} At night the camera identifies only what a lamp lights. A lamp costs energy and
+covers a cone a few metres long, so where it points and how bright it shines decide which targets can be named.
+
+\emph{Murk and fog degrade each sensor differently.} In turbid water the lamp also lights the water between camera and
+target, so more light can make the image worse~\cite{jaffe1990,sorensen2023}, and identification range falls to one or
+two metres. Fog removes most of a lidar's returns from a target and adds false clusters, while it barely affects sonar
+underwater or a camera at short range. Because the degradations differ, the sensors can cover for each other, but only
+if the robot knows which one to trust where.
+
+\emph{The world is unknown and moving.} There is no map at the start, the number of targets is not given, and targets
+drift, swim, dive and appear during the mission. An area searched a minute ago may hold something new, and a contact
+seen once may have moved.
+
+\emph{Hardware is fixed and uneven.} A platform carries the sensors and lights mounted on it; a team often has one robot
+with a good camera and lamp among several with cheaper sensors. Coordination has to make up for what each robot lacks.
+
+The planners we evaluate never see the true map, the true line of sight, the true water or fog, the target count, or
+the true parameters of their own sensors; each robot plans with its calibrated sensor model and its own measurements,
+as a fielded robot does.
+
+The score is the quality of the robot's picture over the whole mission. At each time step the picture is the set of
+reported tracks, each with a position and a class, and we score it against the truth with a single-frame class-aware
+HOTA $H(t)\in[0,1]$~\cite{luiten2021}: a report matches a true target only if the class is right, with similarity
+$S=\max(0,1-d/d_0)$ falling with the position error $d$ (scale $d_0$ of 3\,m on the surface, 1.5\,m underwater), so a
+found but misidentified target counts as one miss and one false report. Anytime picture quality $\mathcal{A}$ is the
+average of $H(t)$ over a mission of duration $T$, and $\mathcal{A}_E$ is its average over the energy spent,
+\begin{equation}
+\mathcal{A}=\frac{1}{T}\int_0^T\! H(t)\,dt,\qquad
+\mathcal{A}_E=\frac{1}{E_B}\int_0^{E_B}\! H\big(t(E)\big)\,dE ,
+\label{eq:auc}
+\end{equation}
+where $t(E)$ is the time at which cumulative energy reaches $E$ and the final picture is held after the mission ends.
+$\mathcal{A}$ rewards a target found and named early for every second it stays in the picture, and $\mathcal{A}_E$ rewards the same picture bought with fewer watt-hours ($E_B$ is a common axis of
+20\,Wh for the surface vessel and 30\,Wh for the ROV). We report ID-F1 over the mission, which penalises identity
+switches that a single-frame score ignores, and GOSPA alongside.

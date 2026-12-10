@@ -1,0 +1,46 @@
+\section{Related work}\label{sec:related}
+
+Search-and-track planning with random finite sets is the closest line of work. Poisson multi-Bernoulli filters
+represent targets not yet detected by a Poisson intensity and detected ones by Bernoulli components with an existence
+probability~\cite{garciafernandez2018,williams2015mb}, and Bostr\"om-Rost et al.\ use that split to trade search
+against tracking in sensor management~\cite{bostromrost2021,bostromrost2022}. Hernandez et al.\ plan non-myopically
+with a sample-based expected generalised optimal sub-pattern assignment (GOSPA) objective~\cite{hernandez2023}, the
+strongest published method for this problem and the planner we compare against. Dames et al.\ assign robots with a
+probability hypothesis density filter~\cite{dames2017}, and later work adds unknown non-convex
+environments~\cite{chen2025dames}, decentralised search and tracking when targets outnumber robots~\cite{banerjee2024} and
+heterogeneous teams with pose-dependent detection~\cite{pilipovsky2026}. None of these models a controllable light, a
+detection probability that depends on the water or air, identity as a quantity separate from existence, or a map the
+sensors must build while they search.
+
+Active perception and exploration planners choose views for unknown maps. Frontier exploration~\cite{yamauchi1997}
+remains the field default; semantic planners score class uncertainty~\cite{asgharivaskasi2023} or plan
+object-centric views within a maximum observation distance~\cite{papatheodorou2023}, and learned planners choose
+waypoints and headings for constrained fields of view~\cite{chiun2025marvel}. Their sensor models are fixed and
+assume clear air.
+
+Work on light in scattering media optimises image quality for one camera and lamp. Jaffe's model separates direct,
+forward-scattered and backscattered light and shows how lamp placement changes contrast~\cite{jaffe1990}; Sheinin and
+Schechner plan camera and light poses by information gain~\cite{sheinin2016}; Sørensen et al.\ found that half lamp power
+gave better ranging than full power across turbidity levels in a tank~\cite{sorensen2023}; and Cardaillac and Dansereau learn stand-off and light intensity
+from turbidity~\cite{cardaillac2025}. On land, robots steer their own light~\cite{crocetti2025} or adapt intensity and
+exposure~\cite{turkar2025}, light curtains place illumination where depth is uncertain~\cite{ancha2020}, and aerial
+teams hold lighting angles for a camera drone~\cite{kratky2021}. lumen treats light as one decision among motion,
+gaze and sensor use, valued by what it reveals about the search, with its energy priced.
+
+Maritime field practice and public data anchor the evaluation. RoboBoat and RobotX teams cluster lidar points for position
+and name objects with a camera detector, associating the two, for example by projecting clusters into the image~\cite{tdr_gatech2024,tdr_vanttec2024,tdr_umich2024,ouxt2022,ufmil};
+this pipeline is our field-practice baseline. Maritime datasets with lidar, cameras and thermal imaging include Pohang
+Canal~\cite{chung2023pohang} with PoLaRIS labels~\cite{choi2024polaris} and SeePerSea~\cite{jeong2025seepersea}; lidar
+in fog was measured in a fog chamber~\cite{jokela2019,bijelic2018,gruber2019} and on the road~\cite{bijelic2020}; and
+forward-looking sonar frames are public in the Underwater Acoustic Target Detection (UATD)
+dataset~\cite{xie2022uatd}. We use these data to check models, never to train
+planners.
+
+Coordination under limited communication usually assumes teammates with similar sensors. Decentralised Monte Carlo tree search
+exchanges compressed plan distributions~\cite{best2019decmcts}, planning-aware communication sends a message only when it changes
+a teammate's plan~\cite{best2018}, bandwidth-limited schemes estimate a message's utility~\cite{marcotte2020}, and
+co-design methods choose a fleet's composition with a planner in the loop~\cite{carlone2019,stralz2026}. In lumen one
+robot's sensor or light changes what another can observe, so coordination can stand in for hardware
+(Section~\ref{sec:ongoing}).
+Tracking quality is scored with HOTA, which has a class-aware form~\cite{luiten2021}, with identification F1 (ID-F1) over a sequence~\cite{ristani2016}, and with GOSPA, which splits error
+into localisation, false and undetected targets~\cite{rahmathullah2017}.

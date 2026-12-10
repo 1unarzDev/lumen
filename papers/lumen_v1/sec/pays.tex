@@ -1,0 +1,52 @@
+\section{Why lumen wins: it spends attention on identity}\label{sec:pays}
+
+lumen spends its light and motion on the part of the picture the other methods leave unresolved: what
+each contact is.
+
+\emph{No sensor sees alone.} Lidar and sonar locate far but never name, and the camera names only what is near and lit
+(Fig.~\ref{fig:ranges}a), so identity is the scarce resource, bought with light and motion.
+
+\emph{Finding is level; naming is not.} The published planner shares lumen's belief, rollout and autopilot and
+optimises class-blind GOSPA, which rewards finding and locating contacts. On that metric the two tie
+(\nv{asv.hernandez.gospa-blind.sdiff} \nv{asv.hernandez.gospa-blind.ci}\,m), so lumen finds and locates as well as the
+planner built for it. Its margin is in identification: ID-F1 higher by \nv{asv.hernandez.IDF1.sdiff}
+\nv{asv.hernandez.IDF1.ci}. In practical units, lumen ends a surface mission with
+\nv{asv.lumen.correct-end} correctly named targets on average, the stack with \nv{asv.stack.correct-end} and the
+published planner with \nv{asv.hernandez.correct-end}.
+
+\begin{figure*}[t]
+\centering
+\figbox{tracklife.pdf}{\textwidth}{58mm}
+\caption{Lidar remembers, the camera looks, and the class resolves. One target's life in a surface run re-simulated
+from its logged world: \ev{1}
+the lidar locates it far beyond the camera's reach, class unknown; \ev{2} when it becomes the most uncertain thing in
+the picture, lumen turns the camera to it; \ev{3} closing in, the camera names it; \ev{4} lumen moves on toward
+where $\lambda$ is highest while lidar keeps the track. Lanes below: lidar returns and camera detections, range to the target, the camera's aim off the target (band: aim
+within 12$^\circ$), and the class belief $q$. Harbour light was enough here, so the lamp stayed off. The run (seed \nv{asv.stack.illus.seed}) is the evaluation world whose paired gain over
+the stack is nearest the median, and the target is the first one first reported by lidar and later identified; the truth (dotted)
+is never seen by the planner.}
+\label{fig:tracklife}
+\end{figure*}
+
+Fig.~\ref{fig:tracklife} shows both roles on one target: lidar holds the track while the camera works elsewhere
+\ev{1}, lumen turns the camera on it once naming it is worth more than searching \ev{2}--\ev{3}, then heads for the peak
+of $\lambda$ \ev{4}. The field-practice stack makes the same moves in a fixed order; lumen makes them when they pay,
+which is why its anytime curve separates from the stack's early in the mission (Fig.~\ref{fig:headline}b).
+
+\emph{lumen reports early and corrects itself.} A first report usually comes at the far edge of the camera's
+identifying range, where waiting for certainty costs score; \nv{asv.lumen.frac-first-wrong}\,\% of lumen's first
+reports on the surface carry the wrong class. lumen later resolves \nv{asv.lumen.frac-wrong-resolved}\,\% of those to
+the right class, against \nv{asv.stack.frac-wrong-resolved}\,\% for the stack and
+\nv{asv.hernandez.frac-wrong-resolved}\,\% for the published planner. Lidar memory makes the second look possible,
+since the track is still there when the robot comes back, and the objective makes it attractive, since a split class
+posterior means a low $q_i$ that a close look can raise.
+
+\emph{Attention on identity saves energy.} The stack drives to every unidentified contact within its look radius;
+lumen keeps contacts it has named in lidar memory and spends light and motion where identity is missing.
+On the surface it uses \nv{asv.lumen.energy-wh.mean}\,Wh against the stack's
+\nv{asv.stack.energy-wh.mean}\,Wh while building the better picture. The lamp shows the same attention: lumen lights
+only when a look can raise the picture, so its lamp is on in \nv{asv.lumen.lamp-on}\,\% of time steps, at a mean
+\nv{asv.lumen.lamp-mean}\,\% of full power, while the stack runs its lamp at full power throughout
+(\nv{asv.stack.lamp-mean}\,\%) and the published planner at a fixed \nv{asv.hernandez.lamp-mean}\,\%.
+
+Appendix~\ref{app:calibration} shows how lookahead and filter stay consistent.

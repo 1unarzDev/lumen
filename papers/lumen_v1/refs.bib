@@ -1,0 +1,664 @@
+% refs.bib for papers/lumen_v1. Sources: docs/knowledge/SCOUT_2026-12.md, docs/knowledge/lit/LIT_*.md,
+% docs/knowledge/CHECK_*.md, docs/SOURCES.md. Tags: [V] verified on the primary source per those notes;
+% [V-partial] partly; [V YYYY-MM-DD <source>] = every field checked against the named primary source on that date;
+% UNVERIFIED = a field that could not be checked on a primary source (reason given).
+
+% ---------------------------------------------------------------- RFS search and track
+@article{hernandez2023,
+  author  = {Hernandez, Marcel and Garc{\'\i}a-Fern{\'a}ndez, {\'A}ngel F. and Maskell, Simon},
+  title   = {Nonmyopic Sensor Control for Target Search and Track Using a Sample-Based {GOSPA} Implementation},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  volume  = {60},
+  number  = {1},
+  pages   = {387--404},
+  year    = {2024},
+  doi     = {10.1109/TAES.2023.3324908},
+  note    = {arXiv:2308.07088}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] Final issue is Feb. 2024 (vol. 60, no. 1); year changed 2023 -> 2024 (key kept).
+
+@article{bostromrost2021,
+  author  = {Bostr{\"o}m-Rost, Per and Axehill, Daniel and Hendeby, Gustaf},
+  title   = {Sensor Management for Search and Track Using the {Poisson} Multi-{Bernoulli} Mixture Filter},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  volume  = {57},
+  number  = {5},
+  pages   = {2771--2783},
+  year    = {2021},
+  doi     = {10.1109/TAES.2021.3061802}
+}
+% [V 2026-12-07 crossref doi]
+
+@article{bostromrost2022,
+  author  = {Bostr{\"o}m-Rost, Per and Axehill, Daniel and Hendeby, Gustaf},
+  title   = {{PMBM} Filter With Partially Grid-Based Birth Model With Applications in Sensor Management},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  volume  = {58},
+  number  = {1},
+  pages   = {530--540},
+  year    = {2022},
+  doi     = {10.1109/TAES.2021.3103255},
+  note    = {arXiv:2103.10775}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] DOI added.
+
+@article{garciafernandez2018,
+  author  = {Garc{\'\i}a-Fern{\'a}ndez, {\'A}ngel F. and Williams, Jason L. and Granstr{\"o}m, Karl and Svensson, Lennart},
+  title   = {{Poisson} Multi-{Bernoulli} Mixture Filter: Direct Derivation and Implementation},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  volume  = {54},
+  number  = {4},
+  pages   = {1883--1901},
+  year    = {2018},
+  doi     = {10.1109/TAES.2018.2805153},
+  note    = {arXiv:1703.04264}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] DOI added.
+
+@article{williams2015mb,
+  author  = {Williams, Jason L.},
+  title   = {Marginal Multi-{Bernoulli} Filters: {RFS} Derivation of {MHT}, {JIPDA}, and Association-Based {MeMBer}},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  volume  = {51},
+  number  = {3},
+  pages   = {1664--1687},
+  year    = {2015},
+  doi     = {10.1109/TAES.2015.130550}
+}
+% [V 2026-12-07 crossref doi]
+
+@article{dames2017,
+  author  = {Dames, Philip and Tokekar, Pratap and Kumar, Vijay},
+  title   = {Detecting, Localizing, and Tracking an Unknown Number of Moving Targets Using a Team of Mobile Robots},
+  journal = {International Journal of Robotics Research},
+  volume  = {36},
+  number  = {13--14},
+  pages   = {1540--1553},
+  year    = {2017},
+  doi     = {10.1177/0278364917709507}
+}
+% [V 2026-12-07 crossref doi]
+
+@misc{chen2025dames,
+  author  = {Chen, Jun and Ma, Jiaqing and Dames, Philip},
+  title   = {Distributed Multi-Robot Multi-Target Simultaneous Search and Tracking in an Unknown Non-Convex Environment},
+  year    = {2025},
+  howpublished = {arXiv:2509.23308}
+}
+% [V 2026-12-07 arXiv abs] No published version found on Crossref.
+
+@inproceedings{banerjee2024,
+  author    = {Banerjee, Arundhati and Schneider, Jeff},
+  title     = {Decentralized Multi-Agent Active Search and Tracking when Targets Outnumber Agents},
+  booktitle = {Proc. IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {7229--7235},
+  year      = {2024},
+  doi       = {10.1109/ICRA57147.2024.10609977},
+  note      = {arXiv:2401.03154}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] Title corrected: the previous title "DecSTER: Decentralised Search and Track
+% with Thompson Sampling" was a paraphrase; the published title is the one above.
+
+@misc{pilipovsky2026,
+  author  = {Pilipovsky, Joshua Yuriv},
+  title   = {Information-Driven Collaborative Autonomy for Heterogeneous {UAV/UGV} Teams},
+  year    = {2026},
+  howpublished = {arXiv:2610.39379}
+}
+% [V 2026-12-07 arXiv abs] Single author.
+
+% ---------------------------------------------------------------- active perception / exploration
+@inproceedings{yamauchi1997,
+  author    = {Yamauchi, Brian},
+  title     = {A Frontier-Based Approach for Autonomous Exploration},
+  booktitle = {Proc. IEEE International Symposium on Computational Intelligence in Robotics and Automation (CIRA)},
+  pages     = {146--151},
+  year      = {1997},
+  doi       = {10.1109/CIRA.1997.613851}
+}
+% [V 2026-12-07 crossref doi] (Crossref lists the author as "B. Yamauchi"; first name Brian kept.)
+
+@article{asgharivaskasi2023,
+  author  = {Asgharivaskasi, Arash and Atanasov, Nikolay},
+  title   = {Semantic {OcTree} Mapping and {Shannon} Mutual Information Computation for Robot Exploration},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {39},
+  number  = {3},
+  pages   = {1910--1928},
+  year    = {2023},
+  doi     = {10.1109/TRO.2023.3245986},
+  note    = {arXiv:2112.04063}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] Volume/number/pages/DOI added.
+
+@inproceedings{papatheodorou2023,
+  author    = {Papatheodorou, Sotiris and Funk, Nils and Tzoumanikas, Dimos and Choi, Christopher and Xu, Binbin and Leutenegger, Stefan},
+  title     = {Finding Things in the Unknown: Semantic Object-Centric Exploration with an {MAV}},
+  booktitle = {Proc. IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {3339--3345},
+  year      = {2023},
+  doi       = {10.1109/ICRA48891.2023.10160490},
+  note      = {arXiv:2302.14569}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] Full author list, pages, DOI added.
+
+@inproceedings{chiun2025marvel,
+  author    = {Chiun, Jimmy and Zhang, Shizhe and Wang, Yizhuo and Cao, Yuhong and Sartoretti, Guillaume},
+  title     = {{MARVEL}: Multi-Agent Reinforcement Learning for Constrained Field-of-View Multi-Robot Exploration in Large-Scale Environments},
+  booktitle = {Proc. IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {11392--11398},
+  year      = {2025},
+  doi       = {10.1109/ICRA55743.2025.11127700},
+  note      = {arXiv:2502.20217}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] Full author list, pages, DOI added.
+
+% ---------------------------------------------------------------- light and imaging in media
+@article{jaffe1990,
+  author  = {Jaffe, Jules S.},
+  title   = {Computer Modeling and the Design of Optimal Underwater Imaging Systems},
+  journal = {IEEE Journal of Oceanic Engineering},
+  volume  = {15},
+  number  = {2},
+  pages   = {101--111},
+  year    = {1990},
+  doi     = {10.1109/48.50695}
+}
+% [V 2026-12-07b crossref doi] (Crossref gives the author as "J.S. Jaffe"; first name Jules kept.)
+
+@inproceedings{sheinin2016,
+  author    = {Sheinin, Mark and Schechner, Yoav Y.},
+  title     = {The Next Best Underwater View},
+  booktitle = {Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {3764--3773},
+  year      = {2016},
+  doi       = {10.1109/CVPR.2016.409}
+}
+% [V 2026-12-07 crossref doi]
+
+@article{sorensen2023,
+  author  = {S{\o}rensen, Fredrik Fogh and Mai, Christian and Olsen, Ole Marius and Liniger, Jesper and Pedersen, Simon},
+  title   = {Commercial Optical and Acoustic Sensor Performances under Varying Turbidity, Illumination, and Target Distances},
+  journal = {Sensors},
+  volume  = {23},
+  number  = {14},
+  pages   = {6575},
+  year    = {2023},
+  doi     = {10.3390/s23146575}
+}
+% [V 2026-12-07 crossref doi]
+
+@misc{cardaillac2025,
+  author  = {Cardaillac, Alexandre and Dansereau, Donald G.},
+  title   = {Learning Underwater Active Perception in Simulation},
+  year    = {2025},
+  howpublished = {arXiv:2504.17817}
+}
+% [V 2026-12-07 arXiv abs + project page roboticimaging.org/Projects/ActiveUW] Venue changed: the previous entry said
+% "Proc. OCEANS 2025", but no OCEANS (or other) publication exists on Crossref; the project page lists it as
+% "under review, 2025". Now cited as an arXiv preprint (entry type changed to misc).
+
+@inproceedings{crocetti2025,
+  author    = {Crocetti, Francesco and Dionigi, Alberto and Brilli, Raffaele and Costante, Gabriele and Valigi, Paolo},
+  title     = {Active Illumination for Visual Ego-Motion Estimation in the Dark},
+  booktitle = {Proc. IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {14087--14093},
+  year      = {2025},
+  doi       = {10.1109/ICRA55743.2025.11127536},
+  note      = {arXiv:2502.13708}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] Pages and DOI added.
+
+@misc{turkar2025,
+  author  = {Turkar, Yash and Kim, Youngjin and Dantu, Karthik},
+  title   = {Active Illumination Control in Low-Light Environments using {NightHawk}},
+  year    = {2025},
+  howpublished = {arXiv:2506.06394}
+}
+% [V 2026-12-07 arXiv abs] No published version found on Crossref.
+
+@inproceedings{ancha2020,
+  author    = {Ancha, Siddharth and Raaj, Yaadhav and Hu, Peiyun and Narasimhan, Srinivasa G. and Held, David},
+  title     = {Active Perception Using Light Curtains for Autonomous Driving},
+  booktitle = {Proc. European Conference on Computer Vision (ECCV)},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {751--766},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-58558-7_44}
+}
+% [V 2026-12-07 crossref doi] DOI added.
+
+@article{kratky2021,
+  author  = {Kr{\'a}tk{\'y}, V{\'\i}t and Alc{\'a}ntara, Alfonso and Capit{\'a}n, Jes{\'u}s and {\v{S}}t{\v{e}}p{\'a}n, Petr and Saska, Martin and Ollero, An{\'\i}bal},
+  title   = {Autonomous Aerial Filming With Distributed Lighting by a Team of Unmanned Aerial Vehicles},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {6},
+  number  = {4},
+  pages   = {7580--7587},
+  year    = {2021},
+  doi     = {10.1109/LRA.2021.3098811}
+}
+% [V 2026-12-07 crossref doi]
+
+% ---------------------------------------------------------------- maritime field practice
+@misc{tdr_gatech2024,
+  author       = {Beazley, Erin and Coutinho, Shawn and Fish, Sean and Fiz, Santiago and Greenberg, Zachary and Guo, Yiming and Otsuka, Ryan and Roglan, Manuel and Turton, Mitchell and Wu, Aaron and Ortiz Solano, Jorge},
+  title        = {{Crystal Clear}: {RoboBoat} 2024: Technical Design Report},
+  year         = {2023},
+  note         = {{Georgia Tech Marine Robotics Group}},
+  howpublished = {\url{https://robonation.org/app/uploads/sites/3/2023/12/TDR_Georgia-Tech_RB2024.pdf}}
+}
+% [V 2026-12-07b PDF at URL] Title punctuation, 11 authors added; year 2024 -> 2023 (report posted Dec. 2023 for the 2024 competition).
+
+@misc{tdr_vanttec2024,
+  author       = {Pacheco, Max and Arreola, Alexa and Fern{\'a}ndez, Abiel and Govea, Diego and Hern{\'a}ndez, Eduardo and others},
+  title        = {{RoboBoat} 2024: {VantTec} Technical Design Report},
+  year         = {2023},
+  note         = {{VantTec}, Tecnol{\'o}gico de Monterrey},
+  howpublished = {\url{https://robonation.org/app/uploads/sites/3/2023/12/TDR_VantTec_RB2024.pdf}}
+}
+% [V 2026-12-07b PDF at URL] Title corrected (team name is in the title), authors added (first five + others of 21); year 2024 -> 2023 (posted Dec. 2023).
+
+@misc{tdr_umich2024,
+  author       = {Briggs, Christopher and Bruick, Ben and Fream, Gordon and Gross, Kyle and Justian, Murphy and Mann, Elaina and Naik, Asheya and Schattinger, Ben and Shah, Aayush and Shah, Shruti and Sun, Chelsea and Zender, Georgia},
+  title        = {{The Phoenix Returns} by {UM::Autonomy}: {RoboBoat} 2024 Technical Design Report},
+  year         = {2023},
+  note         = {{UM::Autonomy}, University of Michigan; submitted 18 Dec. 2023},
+  howpublished = {\url{https://robonation.org/app/uploads/sites/3/2023/12/TDR_UMAutonomy_RB2024.pdf}}
+}
+% [V 2026-12-07b PDF at URL] Title corrected ("The Phoenix Returns by UM::Autonomy"), 12 authors added; year 2024 -> 2023 (submitted 18 Dec. 2023).
+
+@misc{ouxt2022,
+  author       = {Okamoto, Kenta and Nagata, Akihisa and Arai, Kyoma and Nagao, Yusei and Nishimura, Tatsuki and Hirogaki, Kento and Tanaka, Shunya and Kobayashi, Masato and Sanada, Tatsuya and Kataoka, Masaya},
+  title        = {{OUXT Polaris}: Autonomous Navigation System for the 2022 {Maritime RobotX Challenge}},
+  year         = {2023},
+  howpublished = {arXiv:2306.13894},
+  note         = {Technical Design Paper of the 2022 Maritime RobotX Challenge}
+}
+% [V 2026-12-07 arXiv abs] Title corrected (was "OUXT Polaris: RobotX 2022 Technical Design Paper"); team name replaced
+% by the ten arXiv authors.
+
+@misc{ufmil,
+  author       = {{Machine Intelligence Laboratory, University of Florida}},
+  title        = {{mil}: Monorepo of the {Machine Intelligence Lab} at the {University of Florida}},
+  howpublished = {\url{https://github.com/uf-mil/mil}},
+  note         = {GitHub repository; software for the SubjuGator AUV and NaviGator ASV. Accessed 2026-12-07}
+}
+% [V 2026-12-07 GitHub repo page + README] Repo description and README name SubjuGator (AUVSI/ONR underwater, i.e.
+% RoboSub) and NaviGator (Maritime RobotX); the README does not mention RoboBoat by name.
+
+@misc{iamsar2019,
+  author       = {{IMO and ICAO}},
+  title        = {{IAMSAR} Manual, Volume {II}: Mission Co-ordination},
+  year         = {2019},
+  note         = {Chapter 5, Search techniques and operations; parallel sweep search, paras 5.5.8--5.5.10}
+}
+% [V 2026-12-07b 2019-edition Ch. 5 extract (UK Cranston Inquiry evidence INQ010511)] Chapter title and paras added.
+% Publisher (IMO/ICAO, London/Montreal) not on a primary page; 2022 and later editions exist.
+
+% ---------------------------------------------------------------- communications hardware
+@misc{waterlinked_m64,
+  author       = {{Water Linked AS}},
+  title        = {Modem {M64} ({WL-11003}) Datasheet},
+  year         = {2019},
+  howpublished = {\url{https://docs.waterlinked.com/modem-m64/modem-m64/}},
+  note         = {Datasheet W-MK-19009-1, 2019-02-19 (copy at \url{https://bluerobotics.com/wp-content/uploads/2019/02/W-MK-19009-1_Modem-M64_Datasheet.pdf}). Accessed 2026-12-07}
+}
+% [V 2026-12-07 docs.waterlinked.com + datasheet PDF] Datasheet: 64 bit/s half-duplex, ~500 ms latency, 200 m range,
+% 300 m depth, "100-200kHz", 9600 baud. The current docs page says the product is retired, 115200 baud, and
+% channels 1-7 spanning 31.25-250 kHz; check which figures the paper uses.
+
+@misc{evologics_s2cr,
+  author       = {{EvoLogics GmbH}},
+  title        = {{S2C R} 18/34 Underwater Acoustic Modem (now {PRO} 18/34)},
+  howpublished = {\url{https://www.evologics.com/acoustic-modem/18-34/r-serie}},
+  note         = {Product page. Accessed 2026-12-07}
+}
+% [V 2026-12-07 evologics.com product page] Page: "Before mid-2025, this model was offered as S2C R 18/34"; 18-34 kHz;
+% up to 13.9 kbit/s; realistic average range ~2000 m (EvoLogics corrected the earlier 3500 m listing).
+
+@misc{rfd900x,
+  author       = {{RFDesign Pty Ltd}},
+  title        = {{RFD900x} and {RFD868x} Radio Modem Datasheet, {V1.2}},
+  year         = {2020},
+  howpublished = {\url{https://files.rfdesign.com.au/Files/documents/RFD900x\%20DataSheet\%20V1.2.pdf}},
+  note         = {Last update 17/12/2020. Accessed 2026-12-07}
+}
+% [V 2026-12-07 rfdesign.com.au datasheet PDF]
+
+% ---------------------------------------------------------------- datasets
+@article{chung2023pohang,
+  author  = {Chung, Dongha and Kim, Jonghwi and Lee, Changyu and Kim, Jinwhan},
+  title   = {{Pohang} Canal Dataset: A Multimodal Maritime Dataset for Autonomous Navigation in Restricted Waters},
+  journal = {International Journal of Robotics Research},
+  volume  = {42},
+  number  = {12},
+  pages   = {1104--1114},
+  year    = {2023},
+  doi     = {10.1177/02783649231191145}
+}
+% [V 2026-12-07 crossref doi] Full author list, volume/number/pages added.
+
+@inproceedings{choi2024polaris,
+  author    = {Choi, Jiwon and Cho, Dongjin and Lee, Gihyeon and Kim, Hogyun and Yang, Geonmo and Kim, Joowan and Cho, Younggun},
+  title     = {{PoLaRIS} Dataset: A Maritime Object Detection and Tracking Dataset in {Pohang} Canal},
+  booktitle = {Proc. IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {13626--13632},
+  year      = {2025},
+  doi       = {10.1109/ICRA55743.2025.11128583},
+  note      = {arXiv:2412.06192}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] Published at ICRA 2025: entry type changed misc -> inproceedings, year
+% 2024 -> 2025 (key kept), full author list added.
+
+@article{jeong2025seepersea,
+  author  = {Jeong, Mingi and Chadda, Arihant and Ren, Ziang and Zhao, Luyang and Liu, Haowen and Zhang, Aiwei and Jiang, Yitao and Achong, Sabriel and Lensgraf, Samuel and Roznere, Monika and Quattrini Li, Alberto},
+  title   = {{SeePerSea}: Multimodal Perception Dataset of In-Water Objects for Autonomous Surface Vehicles},
+  journal = {IEEE Transactions on Field Robotics},
+  volume  = {2},
+  pages   = {737--752},
+  year    = {2025},
+  doi     = {10.1109/TFR.2025.3602937}
+}
+% [V 2026-12-07 crossref doi] Title "Multi-Modal" -> "Multimodal"; authors, volume, pages, DOI added.
+
+@article{xie2022uatd,
+  author  = {Xie, Kaibing and Yang, Jian and Qiu, Kang},
+  title   = {A Dataset with Multibeam Forward-Looking Sonar for Underwater Object Detection},
+  journal = {Scientific Data},
+  volume  = {9},
+  number  = {1},
+  pages   = {739},
+  year    = {2022},
+  doi     = {10.1038/s41597-022-01854-w}
+}
+% [V 2026-12-07 crossref doi] 739 is the article number.
+
+@inproceedings{bijelic2020,
+  author    = {Bijelic, Mario and Gruber, Tobias and Mannan, Fahim and Kraus, Florian and Ritter, Werner and Dietmayer, Klaus and Heide, Felix},
+  title     = {Seeing Through Fog Without Seeing Fog: Deep Multimodal Sensor Fusion in Unseen Adverse Weather},
+  booktitle = {Proc. IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {11679--11689},
+  year      = {2020},
+  doi       = {10.1109/CVPR42600.2020.01170}
+}
+% [V 2026-12-07 crossref doi] Pages and DOI added.
+
+@inproceedings{bijelic2018,
+  author    = {Bijelic, Mario and Gruber, Tobias and Ritter, Werner},
+  title     = {A Benchmark for Lidar Sensors in Fog: Is Detection Breaking Down?},
+  booktitle = {Proc. IEEE Intelligent Vehicles Symposium (IV)},
+  pages     = {760--767},
+  year      = {2018},
+  doi       = {10.1109/IVS.2018.8500543},
+  note      = {arXiv:1912.03251}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] Pages and DOI added.
+
+@inproceedings{gruber2019,
+  author    = {Gruber, Tobias and Bijelic, Mario and Heide, Felix and Ritter, Werner and Dietmayer, Klaus},
+  title     = {Pixel-Accurate Depth Evaluation in Realistic Driving Scenarios},
+  booktitle = {Proc. International Conference on {3D} Vision ({3DV})},
+  pages     = {95--105},
+  year      = {2019},
+  doi       = {10.1109/3DV.2019.00020},
+  note      = {arXiv:1906.08953}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] Pages and DOI added.
+
+@article{jokela2019,
+  author  = {Jokela, Maria and Kutila, Matti and Pyyk{\"o}nen, Pasi},
+  title   = {Testing and Validation of Automotive Point-Cloud Sensors in Adverse Weather Conditions},
+  journal = {Applied Sciences},
+  volume  = {9},
+  number  = {11},
+  pages   = {2341},
+  year    = {2019},
+  doi     = {10.3390/app9112341}
+}
+% [V 2026-12-07 crossref doi]
+
+@inproceedings{carballo2020,
+  author    = {Carballo, Alexander and Lambert, Jacob and Monrroy, Abraham and Wong, David and Narksri, Patiphon and Kitsukawa, Yuki and Takeuchi, Eijiro and Kato, Shinpei and Takeda, Kazuya},
+  title     = {{LIBRE}: The Multiple {3D} {LiDAR} Dataset},
+  booktitle = {Proc. IEEE Intelligent Vehicles Symposium (IV)},
+  pages     = {1094--1101},
+  year      = {2020},
+  doi       = {10.1109/IV47402.2020.9304681},
+  note      = {arXiv:2003.06129}
+}
+% [V 2026-12-07 crossref doi + arXiv abs] Author names as in the IEEE version (arXiv gives "Abraham Monrroy-Cano",
+% "David Robert Wong"); pages, DOI added.
+
+@inproceedings{duarte2016,
+  author    = {Duarte, Amanda and Codevilla, Felipe and Gaya, Joel De O. and Botelho, Silvia S. C.},
+  title     = {A Dataset to Evaluate Underwater Image Restoration Methods},
+  booktitle = {Proc. OCEANS 2016 -- Shanghai},
+  pages     = {1--6},
+  year      = {2016},
+  doi       = {10.1109/OCEANSAP.2016.7485524}
+}
+% [V 2026-12-07 crossref doi] Pages and DOI added.
+
+@article{williams2012,
+  author  = {Williams, Stefan B. and Pizarro, Oscar R. and Jakuba, Michael V. and Johnson, Craig R. and Barrett, Neville S. and Babcock, Russell C. and Kendrick, Gary A. and Steinberg, Peter D. and Heyward, Andrew J. and Doherty, Peter J. and Mahon, Ian and Johnson-Roberson, Matthew and Steinberg, Daniel and Friedman, Ariell},
+  title   = {Monitoring of Benthic Reference Sites: Using an Autonomous Underwater Vehicle},
+  journal = {IEEE Robotics \& Automation Magazine},
+  volume  = {19},
+  number  = {1},
+  pages   = {73--84},
+  year    = {2012},
+  doi     = {10.1109/MRA.2011.2181772}
+}
+% [V 2026-12-07 crossref doi] Full 14-author list and DOI added.
+
+@article{bryson2016,
+  author  = {Bryson, Mitch and Johnson-Roberson, Matthew and Pizarro, Oscar and Williams, Stefan B.},
+  title   = {True Color Correction of Autonomous Underwater Vehicle Imagery},
+  journal = {Journal of Field Robotics},
+  volume  = {33},
+  number  = {6},
+  pages   = {853--874},
+  year    = {2016},
+  doi     = {10.1002/rob.21638}
+}
+% [V 2026-12-07 crossref doi] Issue printed Sept. 2016 (online Oct. 2015). DOI added.
+
+% ---------------------------------------------------------------- optics, acoustics, detection constants
+@techreport{petzold1972,
+  author      = {Petzold, Theodore J.},
+  title       = {Volume Scattering Functions for Selected Ocean Waters},
+  institution = {Scripps Institution of Oceanography, Visibility Laboratory},
+  number      = {SIO Ref. 72-78},
+  year        = {1972},
+  doi         = {10.21236/AD0753474}
+}
+% [V 2026-12-07 crossref doi (DTIC AD0753474)] DOI added.
+
+@book{mobley1994,
+  author    = {Mobley, Curtis D.},
+  title     = {Light and Water: Radiative Transfer in Natural Waters},
+  publisher = {Academic Press},
+  year      = {1994}
+}
+% SOURCES (Table 3.11). [V 2026-12-07b bibliographic, publisher catalogue knowledge] Academic Press, San Diego, 1994; no DOI.
+
+@article{solonenko2015,
+  author  = {Solonenko, Michael G. and Mobley, Curtis D.},
+  title   = {Inherent Optical Properties of {Jerlov} Water Types},
+  journal = {Applied Optics},
+  volume  = {54},
+  number  = {17},
+  pages   = {5392--5401},
+  year    = {2015},
+  doi     = {10.1364/AO.54.005392}
+}
+% [V 2026-12-07 crossref doi + opg.optica.org abstract page] DOI added.
+
+@article{koschmieder1924,
+  author  = {Koschmieder, Harald},
+  title   = {Theorie der horizontalen {Sichtweite}},
+  journal = {Beitr{\"a}ge zur Physik der freien Atmosph{\"a}re},
+  volume  = {12},
+  pages   = {33--53},
+  year    = {1924}
+}
+% [V-partial 2026-12-07b; secondary only] Vol. 12, 33--53 matches Appl. Opt. 59(21) F11 (2020) and Google Books;
+% some sources give 33--55. The original is not online; Part II is 12:171--181.
+
+@article{francois1982,
+  author  = {Francois, R. E. and Garrison, G. R.},
+  title   = {Sound Absorption Based on Ocean Measurements. {Part II}: Boric Acid Contribution and Equation for Total Absorption},
+  journal = {Journal of the Acoustical Society of America},
+  volume  = {72},
+  number  = {6},
+  pages   = {1879--1890},
+  year    = {1982},
+  doi     = {10.1121/1.388673}
+}
+% [V 2026-12-07 crossref doi] DOI added; authors are given with initials only in the publication.
+
+@article{mertens2012,
+  author  = {Mertens, Stephan and Moore, Cristopher},
+  title   = {Continuum Percolation Thresholds in Two Dimensions},
+  journal = {Physical Review E},
+  volume  = {86},
+  number  = {6},
+  pages   = {061109},
+  year    = {2012},
+  doi     = {10.1103/PhysRevE.86.061109}
+}
+% [V 2026-12-07 crossref doi] 061109 is the article number; DOI added.
+
+@techreport{johnson_criteria,
+  author      = {Sjaardema, Tracy A. and Smith, Collin S. and Birch, Gabriel Carisle},
+  title       = {History and Evolution of the {Johnson} Criteria},
+  institution = {Sandia National Laboratories},
+  number      = {SAND2015-6368},
+  year        = {2015},
+  doi         = {10.2172/1222446},
+  note        = {\url{https://www.osti.gov/servlets/purl/1222446}}
+}
+% [V 2026-12-07 OSTI record 1222446] Birch's middle name and DOI added.
+
+@misc{ultralytics,
+  author       = {Jocher, Glenn and Qiu, Jing},
+  title        = {Ultralytics {YOLO11}},
+  year         = {2024},
+  howpublished = {\url{https://github.com/ultralytics/ultralytics}},
+  note         = {Version 11.0.0, AGPL-3.0}
+}
+% [V 2026-12-07 docs.ultralytics.com/models/yolo11 citation block] Matches the citation Ultralytics recommends for
+% YOLO11 (no DOI assigned). The repo's CITATION.cff now gives a YOLO26 arXiv paper as preferred citation; the
+% YOLO11-specific form is used because the study ran YOLO11 weights.
+
+% ---------------------------------------------------------------- coordination, co-design, fusion
+@article{best2019decmcts,
+  author  = {Best, Graeme and Cliff, Oliver M. and Patten, Timothy and Mettu, Ramgopal R. and Fitch, Robert},
+  title   = {{Dec-MCTS}: Decentralized Planning for Multi-Robot Active Perception},
+  journal = {International Journal of Robotics Research},
+  volume  = {38},
+  number  = {2--3},
+  pages   = {316--337},
+  year    = {2019},
+  doi     = {10.1177/0278364918755924}
+}
+% [V 2026-12-07b crossref doi] DOI added. Issue 38(2-3) is 2019 (online Mar. 2018).
+
+@inproceedings{best2018,
+  author    = {Best, Graeme and Forrai, Michael and Mettu, Ramgopal R. and Fitch, Robert},
+  title     = {Planning-Aware Communication for Decentralised Multi-Robot Coordination},
+  booktitle = {Proc. IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {1050--1057},
+  year      = {2018},
+  doi       = {10.1109/ICRA.2018.8460617}
+}
+% [V 2026-12-07 crossref doi] Pages and DOI added.
+
+@article{marcotte2020,
+  author  = {Marcotte, Ryan J. and Wang, Xipeng and Mehta, Dhanvin and Olson, Edwin},
+  title   = {Optimizing Multi-Robot Communication under Bandwidth Constraints},
+  journal = {Autonomous Robots},
+  volume  = {44},
+  number  = {1},
+  pages   = {43--55},
+  year    = {2020},
+  doi     = {10.1007/s10514-019-09849-0}
+}
+% [V 2026-12-07 crossref doi] Issue 44(1) is 2020 (online Apr. 2019). Number and DOI added.
+
+@inproceedings{julier1997ci,
+  author    = {Julier, S. J. and Uhlmann, J. K.},
+  title     = {A Non-Divergent Estimation Algorithm in the Presence of Unknown Correlations},
+  booktitle = {Proc. American Control Conference (ACC)},
+  volume    = {4},
+  pages     = {2369--2373},
+  year      = {1997},
+  doi       = {10.1109/ACC.1997.609105}
+}
+% [V 2026-12-07 crossref doi] Authors are given with initials only in the publication.
+
+@inproceedings{mahler2000gci,
+  author    = {Mahler, Ronald P. S.},
+  title     = {Optimal/Robust Distributed Data Fusion: A Unified Approach},
+  booktitle = {Signal Processing, Sensor Fusion, and Target Recognition {IX}},
+  series    = {Proc. SPIE},
+  volume    = {4052},
+  pages     = {128--138},
+  year      = {2000},
+  doi       = {10.1117/12.395064}
+}
+% [V 2026-12-07 crossref doi]
+
+@inproceedings{carlone2019,
+  author    = {Carlone, Luca and Pinciroli, Carlo},
+  title     = {Robot Co-Design: Beyond the Monotone Case},
+  booktitle = {Proc. IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {3024--3030},
+  year      = {2019},
+  doi       = {10.1109/ICRA.2019.8793926},
+  note      = {arXiv:1902.05880}
+}
+% [V 2026-12-07b crossref doi + arXiv abs] Pages and DOI added.
+
+@misc{stralz2026,
+  author       = {Stralz, Maximilian and Alharbi, Meshal and Huang, Yujun and Zardini, Gioele},
+  title        = {Task-Driven Co-Design of Heterogeneous Multi-Robot Systems},
+  year         = {2026},
+  howpublished = {arXiv:2604.21894}
+}
+% [V 2026-12-07 arXiv abs]
+
+% ---------------------------------------------------------------- metrics
+@article{luiten2021,
+  author  = {Luiten, Jonathon and O{\v{s}}ep, Aljo{\v{s}}a and Dendorfer, Patrick and Torr, Philip and Geiger, Andreas and Leal-Taix{\'e}, Laura and Leibe, Bastian},
+  title   = {{HOTA}: A Higher Order Metric for Evaluating Multi-Object Tracking},
+  journal = {International Journal of Computer Vision},
+  volume  = {129},
+  number  = {2},
+  pages   = {548--578},
+  year    = {2021},
+  doi     = {10.1007/s11263-020-01375-2}
+}
+% [V 2026-12-07 crossref doi] IJCV vol. 129, no. 2 (2021; online Oct. 2020); 7 authors confirmed. Number added.
+
+@inproceedings{ristani2016,
+  author    = {Ristani, Ergys and Solera, Francesco and Zou, Roger and Cucchiara, Rita and Tomasi, Carlo},
+  title     = {Performance Measures and a Data Set for Multi-Target, Multi-Camera Tracking},
+  booktitle = {Proc. European Conference on Computer Vision Workshops (ECCV-W)},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {17--35},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-48881-3_2}
+}
+% [V 2026-12-07 crossref doi] DOI added.
+
+@inproceedings{rahmathullah2017,
+  author    = {Rahmathullah, Abu Sajana and Garc{\'\i}a-Fern{\'a}ndez, {\'A}ngel F. and Svensson, Lennart},
+  title     = {Generalized Optimal Sub-Pattern Assignment Metric},
+  booktitle = {Proc. 20th International Conference on Information Fusion (FUSION)},
+  pages     = {1--8},
+  year      = {2017},
+  doi       = {10.23919/ICIF.2017.8009645}
+}
+% [V 2026-12-07b crossref doi] Pages added; conference number added.

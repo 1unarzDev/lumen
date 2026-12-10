@@ -1,0 +1,17 @@
+who,ref,seeds,pairs,mission_min,min_earlier_meancurve,lo,hi,boot_never,min_earlier_sustained,sus_lo,sus_hi,boot_never_sustained,t_reach_s,ref_end_q,who_end_q,pairs_reached,pairs_never,pairs_ref_zero,min_before_end_median,min_before_ref_median,domain,arm,direction
+lumen,frontier,128,256,5.0,4.966667,4.949583,4.983333,0,4.966667,4.933333,4.983333,0,2.0,0.005748,0.122494,56,0,200,4.85,2.525,asv,frontier,lumen reaches frontier's end
+frontier,lumen,128,256,5.0,,,,2000,,,,2000,,0.122494,0.005748,18,209,29,3.558333,-0.883333,asv,frontier,frontier reaches lumen's end
+lumen,hernandez,128,256,5.0,4.733333,4.666667,4.766667,0,4.733333,4.633333,4.766667,0,16.0,0.03952,0.122494,179,0,77,4.733333,0.766667,asv,hernandez,lumen reaches hernandez's end
+hernandez,lumen,128,256,5.0,,,,2000,,,,2000,,0.122494,0.03952,86,141,29,3.575,-0.733333,asv,hernandez,hernandez reaches lumen's end
+lumen,lawn,128,256,5.0,4.9,4.866667,4.95,0,4.9,4.866667,4.95,0,6.0,0.01167,0.122494,72,0,184,4.833333,3.216667,asv,lawn,lumen reaches lawn's end
+lawn,lumen,128,256,5.0,,,,2000,,,,2000,,0.122494,0.01167,22,205,29,2.925,-1.9,asv,lawn,lawn reaches lumen's end
+lumen,stack,128,256,5.0,4.266667,4.1,4.416667,0,4.266667,4.1,4.416667,0,44.0,0.074333,0.122494,230,2,24,4.6,0.016667,asv,stack,lumen reaches stack's end
+stack,lumen,128,256,5.0,,3.0,3.933333,1942,,,,2000,,0.122494,0.074333,179,48,29,4.283333,0.0,asv,stack,stack reaches lumen's end
+lumen,frontier,160,320,20.0,19.116667,18.55,19.35,0,19.116667,18.516667,19.35,0,53.0,0.006397,0.062807,26,3,291,16.875,0.966667,rov,frontier,lumen reaches frontier's end
+frontier,lumen,160,320,20.0,,,,2000,,,,2000,,0.062807,0.006397,31,208,81,16.6,-0.883333,rov,frontier,frontier reaches lumen's end
+lumen,hernandez,160,320,20.0,7.333333,2.416667,10.6775,112,6.183333,0.716667,9.766667,627,760.0,0.060854,0.062807,186,45,89,14.833333,-1.283333,rov,hernandez,lumen reaches hernandez's end
+hernandez,lumen,160,320,20.0,8.05,3.266667,13.016667,670,,0.0,12.983333,1418,717.0,0.062807,0.060854,169,70,81,16.6,1.316667,rov,hernandez,hernandez reaches lumen's end
+lumen,lawn,160,320,20.0,19.066667,18.466667,19.25,0,19.033333,18.433333,19.25,0,56.0,0.007244,0.062807,32,4,284,17.366667,6.7,rov,lawn,lumen reaches lawn's end
+lawn,lumen,160,320,20.0,,,,2000,,,,2000,,0.062807,0.007244,52,187,81,16.075,-0.216667,rov,lawn,lawn reaches lumen's end
+lumen,stack,160,320,20.0,15.533333,14.433333,16.633333,0,15.533333,14.333333,16.6,0,268.0,0.033403,0.062807,111,22,187,16.433333,0.55,rov,stack,lumen reaches stack's end
+stack,lumen,160,320,20.0,,,,2000,,,,2000,,0.062807,0.033403,105,134,81,16.783333,0.316667,rov,stack,stack reaches lumen's end
